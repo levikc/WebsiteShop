@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<script>document.documentElement.classList.add("js-on");</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#120a12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>LEVI — BLOX FRUIT SERVICES</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 2 58 42 98 50 58 58 50 98 42 58 2 50 42 42Z' fill='%23ff9ac2'/%3E%3C/svg%3E">
+<style>
+/* ============================================================
+   LEVI — BLOX FRUIT SERVICES · COSMIC SPACE UI
+   ============================================================ */
+:root{
+  /* Bảng màu đồng bộ với video nền: hoa anh đào hồng · nắng vàng đào · kính tối mận khói */
+  --bg:#120a12; --bg2:#1b0e19; --bg3:#271323;
+  --glass:rgba(24,11,22,.64); --glass2:rgba(32,14,28,.80);
+  --line:rgba(255,194,218,.22); --line2:rgba(255,168,204,.46);
+  --cyan:#ff9ac2; --blue:#df5b92; --electric:#f2a67f;
+  --purple:#c96ca0; --violet:#f5b98e;
+  --gold:#ffd6a3; --rose:#ff7db0;
+  --silver:#edd4de; --white:#fff8f5; --amber:#ffd089; --amber2:#ffae75;
+  --danger:#ff7f8f;
+  --ease:cubic-bezier(.22,.8,.26,1);
+  --r:18px; --r-sm:12px;
+  --pad:clamp(14px,3.5vw,32px);
+  --maxw:1180px;
+  --shadow:0 18px 46px rgba(14,4,12,.58);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{
+  width:100%;max-width:100%;
+  overflow-x:hidden;overflow-x:clip;
+  -webkit-text-size-adjust:100%;
+  background:var(--bg);
+  scroll-behavior:smooth;
+}
+body{
+  width:100%;max-width:100%;
+  min-height:100vh;min-height:100svh;
+  background:var(--bg);
+  color:var(--white);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:15.5px;line-height:1.6;
+  overflow-x:hidden;overflow-x:clip;
+  overscroll-behavior-x:none;
+  touch-action:pan-y;
+  -webkit-font-smoothing:antialiased;
+  -webkit-overflow-scrolling:touch;
+}
+button{font-family:inherit;color:inherit;background:none;border:none;cursor:pointer;touch-action:manipulation}
+input,textarea{font-family:inherit}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+::selection{background:rgba(255,154,194,.38)}
+
+/* ============================================================
+   INTRO — ĐỒNG BỘ ÁNH NẮNG & HOA ANH ĐÀO VỚI VIDEO NỀN
+   ============================================================ */
+#intro{position:fixed;inset:0;z-index:100;
+  background:radial-gradient(110% 85% at 18% 12%,rgba(255,178,136,.24),transparent 54%),
+             radial-gradient(90% 80% at 85% 88%,rgba(208,92,150,.22),transparent 58%),
+             rgba(20,9,18,.78);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  overflow:hidden;display:flex;align-items:center;justify-content:center;
+  transition:opacity .65s var(--ease),filter .65s var(--ease),transform .65s var(--ease)}
+#intro.done{opacity:0;filter:blur(10px);transform:scale(1.025);pointer-events:none}
+.intro-sun{position:absolute;left:-12%;top:-14%;width:92vmax;height:78vmax;border-radius:50%;
+  background:radial-gradient(circle at 38% 36%,rgba(255,222,180,.30),rgba(255,152,186,.14) 44%,transparent 72%);
+  filter:blur(34px);opacity:0;pointer-events:none;
+  animation:sunBloom 1.5s var(--ease) .1s forwards}
+@keyframes sunBloom{
+  from{opacity:0;transform:scale(.82) translate3d(-16px,-12px,0)}
+  to{opacity:1;transform:scale(1) translate3d(0,0,0)}}
+.intro-mist{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(60% 42% at 50% 86%,rgba(232,110,168,.18),transparent 70%);
+  opacity:0;animation:mistIn 1.4s var(--ease) .2s forwards}
+@keyframes mistIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.intro-motes{position:absolute;inset:0;pointer-events:none}
+.mote{position:absolute;width:6px;height:6px;border-radius:50%;opacity:0;
+  background:radial-gradient(circle,#fff6ed 15%,rgba(255,180,210,.72) 60%,transparent 100%);
+  box-shadow:0 0 10px rgba(255,214,186,.55);
+  animation:moteFloat 3.6s ease-in-out infinite}
+.mote.m-lg{width:9px;height:9px;box-shadow:0 0 14px rgba(255,168,204,.55)}
+.mote.m-sm{width:4px;height:4px}
+@keyframes moteFloat{
+  0%{opacity:0;transform:translate3d(0,14px,0) scale(.65)}
+  28%{opacity:.78}
+  72%{opacity:.52}
+  100%{opacity:0;transform:translate3d(12px,-28px,0) scale(1.05)}}
+.intro-brand{position:relative;text-align:center;z-index:2;padding:0 18px}
+.intro-brand h1{font-size:clamp(44px,13vw,88px);font-weight:800;letter-spacing:.26em;line-height:1;
+  background:linear-gradient(180deg,#fffaf5 18%,#ffd3e4 58%,#f4a58a 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 26px rgba(224,95,148,.42));
+  display:flex;justify-content:center}
+.intro-brand h1 span{opacity:0;filter:blur(7px);transform:translateY(18px) scale(.94);
+  animation:letterBloom .72s var(--ease) forwards}
+@keyframes letterBloom{to{opacity:1;filter:blur(0);transform:translateY(0) scale(1)}}
+.intro-brand p{margin-top:14px;font-size:clamp(11px,2.6vw,14.5px);letter-spacing:.46em;color:var(--silver);
+  opacity:0;filter:blur(4px);animation:softFadeUp .72s var(--ease) .92s forwards}
+.intro-brand .intro-line{width:0;height:1.5px;margin:16px auto 0;border-radius:999px;
+  background:linear-gradient(90deg,transparent,rgba(255,178,208,.85),rgba(255,214,164,.85),transparent);
+  box-shadow:0 0 12px rgba(255,168,204,.4);animation:lineGrow .8s var(--ease) .65s forwards}
+@keyframes lineGrow{to{width:min(300px,68vw)}}
+@keyframes softFadeUp{from{opacity:0;filter:blur(4px);transform:translateY(12px)}to{opacity:1;filter:blur(0);transform:translateY(0)}}
+#introSkip{position:absolute;right:18px;top:calc(18px + env(safe-area-inset-top,0px));z-index:3;
+  padding:8px 16px;border-radius:999px;border:1px solid var(--line2);color:var(--silver);
+  background:rgba(28,12,26,.64);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  font-size:12.5px;letter-spacing:.05em;opacity:0;animation:softFadeUp .5s var(--ease) .75s forwards;
+  transition:color .25s,border-color .25s,background .25s,transform .15s}
+#introSkip:hover{color:var(--white);border-color:var(--cyan);background:rgba(46,18,40,.78)}
+#introSkip:active{transform:scale(.95)}
+@media (pointer:coarse){
+  #intro{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .intro-brand h1 span{filter:none;animation-name:letterBloomMob}
+  @keyframes letterBloomMob{to{opacity:1;transform:translateY(0) scale(1)}}
+  .intro-brand p,#introSkip{filter:none;animation-name:softFadeUpMob}
+  @keyframes softFadeUpMob{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+}
+/*--CSS2--*/
+/* ============================================================
+   CẤU TRÚC TRANG — LAYOUT
+   ============================================================ */
+.ui-input{position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;margin:0;padding:0;border:0;pointer-events:none;clip-path:inset(50%);overflow:hidden}
+label{cursor:pointer}
+main{position:relative;z-index:5;width:100%;max-width:var(--maxw);margin:0 auto;
+  overflow-x:hidden;overflow-x:clip;
+  padding:calc(86px + env(safe-area-inset-top,0px)) var(--pad) 60px}
+
+/* ============================================================
+   HEADER — MENU + LOGO PILL
+   ============================================================ */
+#topbar{position:fixed;top:0;left:0;right:0;z-index:40;width:100%;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:calc(12px + env(safe-area-inset-top,0px)) var(--pad) 12px;
+  background:rgba(22,9,20,.68);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,194,218,.12);
+  transform:translate3d(0,0,0);-webkit-transform:translate3d(0,0,0);
+  transition:background .28s var(--ease),border-color .28s var(--ease),box-shadow .28s var(--ease)}
+#topbar.scrolled{background:rgba(22,9,20,.84);
+  border-bottom-color:var(--line);
+  box-shadow:0 8px 26px rgba(10,3,9,.42)}
+
+.icon-btn{position:relative;width:46px;height:46px;border-radius:14px;
+  background:rgba(30,13,27,.82);border:1px solid var(--line2);
+  box-shadow:0 0 18px rgba(255,154,194,.12), inset 0 0 12px rgba(255,176,142,.06);
+  display:flex;align-items:center;justify-content:center;
+  transition:border-color .3s,box-shadow .3s,transform .18s var(--ease)}
+.icon-btn:hover{border-color:var(--cyan);box-shadow:0 0 26px rgba(255,154,194,.30),inset 0 0 14px rgba(255,178,196,.09)}
+.icon-btn:active{transform:scale(.92)}
+.bars{display:flex;flex-direction:column;gap:5px;align-items:center}
+.bars i{display:block;width:20px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,#ffd6e6,#ffe6c7);box-shadow:0 0 6px rgba(255,166,204,.55);
+  transition:transform .38s var(--ease),opacity .3s,width .3s}
+.bars i:nth-child(2){width:14px}
+#menuToggle:checked ~ #topbar .bars i:nth-child(1){transform:translateY(7px) rotate(45deg);width:20px}
+#menuToggle:checked ~ #topbar .bars i:nth-child(2){opacity:0;transform:translateX(-8px)}
+#menuToggle:checked ~ #topbar .bars i:nth-child(3){transform:translateY(-7px) rotate(-45deg);width:20px}
+
+.logo-pill{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;
+  padding:9px 20px 9px 18px;border-radius:999px;
+  background:rgba(30,13,27,.82);border:1px solid rgba(255,198,220,.34);
+  box-shadow:0 0 22px rgba(255,154,194,.14),0 6px 18px rgba(0,0,0,.45),inset 0 0 16px rgba(255,176,142,.06);
+  transition:transform .25s var(--ease),box-shadow .3s,border-color .3s}
+.logo-pill:hover{transform:translateY(-1px);border-color:var(--cyan);box-shadow:0 0 30px rgba(255,154,194,.32),0 10px 24px rgba(0,0,0,.5)}
+.logo-pill:active{transform:scale(.97)}
+.logo-text{font-weight:800;font-size:19px;letter-spacing:.24em;line-height:1;
+  background:linear-gradient(180deg,#fffaf5 22%,#ffc4dc 68%,#f2a67f);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 10px rgba(235,108,162,.48))}
+.logo-star{width:11px;height:11px;flex:none;background:linear-gradient(180deg,#fff4eb,#ff9ac2);
+  clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);
+  filter:drop-shadow(0 0 4px rgba(255,172,206,.85));opacity:.92}
+.logo-sub{font-size:10px;letter-spacing:.3em;color:var(--silver);border-left:1px solid var(--line2);
+  padding-left:12px;line-height:1.35;display:none}
+@keyframes starTwinkle{0%,100%{opacity:1;transform:scale(1) rotate(0)}50%{opacity:.55;transform:scale(.82) rotate(45deg)}}
+
+/* ============================================================
+   DRAWER MENU — TRƯỢT TỪ TRÁI
+   ============================================================ */
+#drawerBackdrop{position:fixed;inset:0;z-index:55;background:rgba(18,6,16,.66);
+  -webkit-backdrop-filter:blur(8px) saturate(.9);backdrop-filter:blur(8px) saturate(.9);
+  opacity:0;pointer-events:none;transition:opacity .4s var(--ease)}
+#menuToggle:checked ~ #drawerBackdrop{opacity:1;pointer-events:auto}
+#drawer{position:fixed;top:0;bottom:0;left:0;z-index:60;width:min(330px,86vw);
+  padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));
+  background:rgba(26,11,24,.86);border-right:1px solid var(--line2);
+  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+  box-shadow:26px 0 70px rgba(0,0,0,.6), inset -1px 0 20px rgba(255,154,194,.08);
+  transform:translate3d(-104%,0,0);visibility:hidden;transition:transform .42s var(--ease),visibility .42s;
+  display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+#menuToggle:checked ~ #drawer{transform:translate3d(0,0,0);visibility:visible}
+.drawer-head{display:flex;align-items:center;gap:10px;margin-bottom:26px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.drawer-head .logo-star{width:13px;height:13px}
+.drawer-head h2{font-size:17px;letter-spacing:.22em;font-weight:800;
+  background:linear-gradient(180deg,#fffaf5,#ffb4d2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.drawer-head small{display:block;font-size:9.5px;letter-spacing:.3em;color:var(--silver)}
+.menu-item{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:left;
+  padding:15px 16px;border-radius:16px;border:1px solid transparent;margin-bottom:10px;
+  background:rgba(42,18,38,.60);
+  opacity:0;transform:translateX(-26px);
+  transition:border-color .3s,background .3s,box-shadow .3s,transform .2s var(--ease),opacity .5s var(--ease)}
+#menuToggle:checked ~ #drawer .menu-item{opacity:1;transform:translateX(0)}
+#menuToggle:checked ~ #drawer .menu-item:nth-child(2){transition-delay:.10s}
+#menuToggle:checked ~ #drawer .menu-item:nth-child(3){transition-delay:.16s}
+#menuToggle:checked ~ #drawer .menu-item:nth-child(4){transition-delay:.22s}
+.menu-item:hover,.menu-item:focus-visible{border-color:var(--line2);background:rgba(56,22,48,.82);
+  box-shadow:0 0 22px rgba(255,154,194,.18), inset 0 0 14px rgba(255,154,194,.08)}
+.menu-item:active{transform:scale(.97)}
+.menu-item.active{border-color:rgba(255,154,194,.52);background:linear-gradient(105deg,rgba(104,34,72,.78),rgba(48,18,40,.72));
+  box-shadow:0 0 26px rgba(255,148,192,.24), inset 0 0 16px rgba(255,178,196,.09)}
+.m-ico{flex:none;width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(140deg,rgba(98,36,70,.82),rgba(42,16,36,.88));
+  border:1px solid var(--line);box-shadow:inset 0 0 14px rgba(76,200,255,.08)}
+.m-ico svg{width:22px;height:22px;stroke:var(--cyan);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;
+  filter:drop-shadow(0 0 5px rgba(255,154,194,.62))}
+.menu-item.active .m-ico{border-color:rgba(255,154,194,.48);box-shadow:0 0 18px rgba(255,154,194,.28)}
+.m-txt{flex:1;min-width:0}
+.m-title{display:block;font-weight:700;font-size:15.5px;letter-spacing:.14em;color:var(--white)}
+.m-sub{display:block;font-size:12px;color:var(--silver);opacity:.75}
+.m-arrow{flex:none;color:var(--silver);opacity:0;transform:translateX(-6px);transition:.3s var(--ease)}
+.m-arrow svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.menu-item:hover .m-arrow{opacity:1;transform:translateX(0)}
+.drawer-foot{margin-top:auto;padding-top:18px;border-top:1px solid var(--line);
+  font-size:12px;color:var(--silver);opacity:.85;line-height:1.8}
+.drawer-foot .foot-zalo{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:8px 14px;border-radius:999px;
+  border:1px solid rgba(76,180,255,.45);color:#ffd9e8;background:rgba(0,104,255,.16);transition:.25s;cursor:pointer;font-size:12.5px;font-weight:600}
+.drawer-foot .foot-zalo:hover{border-color:var(--cyan);background:rgba(0,104,255,.28);box-shadow:0 0 16px rgba(0,132,255,.38)}
+.drawer-foot svg{width:15px;height:15px}
+
+/* ============================================================
+   KHUNG LƯU Ý DỊCH VỤ
+   ============================================================ */
+#noticeBox{position:relative;z-index:6;margin-bottom:26px}
+.notice-card{position:relative;overflow:hidden;border-radius:var(--r);
+  background:rgba(24,10,22,.84);
+  border:1px solid rgba(255,192,216,.26);
+  box-shadow:var(--shadow), 0 0 26px rgba(235,112,164,.10), inset 0 0 24px rgba(255,172,140,.05);
+  padding:16px 18px 16px 16px;display:flex;gap:16px;align-items:flex-start}
+.n-ico{flex:none;width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(140deg,rgba(255,190,80,.16),rgba(120,80,10,.14));
+  border:1px solid rgba(255,194,87,.4);box-shadow:0 0 18px rgba(255,180,70,.22), inset 0 0 10px rgba(255,190,90,.12);}
+.n-ico svg{width:21px;height:21px;stroke:var(--amber);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;
+  filter:drop-shadow(0 0 5px rgba(255,190,90,.55))}
+.n-body{flex:1;min-width:0}
+.n-title{font-weight:800;font-size:14.5px;letter-spacing:.1em;color:#ffe4be;margin-bottom:8px;
+  display:flex;align-items:center;gap:8px}
+.n-title .n-dot{width:5px;height:5px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px var(--amber);flex:none}
+.n-list{list-style:none;display:grid;gap:7px}
+.n-list li{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#f3e2e9;line-height:1.5}
+.n-list li::before{content:"✦";flex:none;color:var(--cyan);font-size:10px;margin-top:4px;
+  text-shadow:0 0 6px rgba(255,168,204,.82)}
+.n-list li b{color:#fff;font-weight:600}
+
+/* ============================================================
+   HERO — TỰA ĐỀ CINEMATIC
+   ============================================================ */
+.hero{position:relative;text-align:center;padding:34px 0 44px;overflow-x:clip}
+.hero-glow{position:absolute;left:50%;top:8%;width:min(560px,90%);height:220px;transform:translateX(-50%);
+  background:radial-gradient(50% 50% at 50% 50%,rgba(255,164,196,.20),rgba(255,196,138,.12) 55%,transparent 75%);
+  filter:blur(24px);pointer-events:none;}
+.hero-title{position:relative;font-size:clamp(42px,11vw,84px);font-weight:800;line-height:1;
+  letter-spacing:.22em;padding-left:.22em;
+  background:linear-gradient(180deg,#fffaf5 20%,#ffc9de 58%,#f4a58a 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 30px rgba(220,86,142,.45))}
+.hero-title::after{content:"";position:absolute;right:calc(50% - 2.6em);top:14%;width:16px;height:16px;
+  background:linear-gradient(180deg,#fff4eb,#ff9ac2);
+  clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);
+  filter:drop-shadow(0 0 6px rgba(255,172,206,.85));opacity:.92}
+.hero-sub{position:relative;margin-top:14px;font-size:clamp(12px,2.8vw,16px);letter-spacing:.5em;padding-left:.5em;color:var(--silver)}
+.hero-desc{position:relative;margin:16px auto 0;max-width:560px;color:#f2dbe4;font-size:15px}
+.hero-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+.hchip{display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border-radius:999px;font-size:12.5px;color:#fce6ee;
+  background:rgba(26,11,24,.82);border:1px solid var(--line);
+  transition:.3s;cursor:default}
+.hchip:hover{border-color:var(--line2);box-shadow:0 0 16px rgba(255,154,194,.18)}
+.hero-cta{margin-top:26px}
+.scroll-hint{margin-top:26px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--silver);font-size:11px;letter-spacing:.24em}
+.scroll-hint svg{width:18px;height:18px;stroke:var(--cyan);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+  animation:hintDrop 1.8s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(255,154,194,.65))}
+@keyframes hintDrop{0%,100%{transform:translateY(-3px);opacity:.4}50%{transform:translateY(5px);opacity:1}}
+
+/* ============================================================
+   BUTTONS — CHUNG
+   ============================================================ */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:13px 24px;border-radius:14px;font-size:14.5px;font-weight:700;letter-spacing:.06em;
+  border:1px solid var(--line2);background:rgba(36,16,32,.76);color:#fff4f7;
+  transition:transform .18s var(--ease),box-shadow .3s,border-color .3s,background .3s;
+  user-select:none;-webkit-user-select:none}
+.btn svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn:hover{border-color:var(--cyan);box-shadow:0 0 24px rgba(255,154,194,.32),inset 0 0 16px rgba(255,178,204,.10)}
+.btn:active{transform:scale(.95)}
+.btn-primary{background:linear-gradient(120deg,rgba(198,66,120,.90),rgba(232,130,118,.88));
+  border-color:rgba(255,194,218,.58);box-shadow:0 0 26px rgba(224,90,146,.32),inset 0 0 18px rgba(255,224,212,.18)}
+.btn-primary:hover{box-shadow:0 0 38px rgba(240,110,162,.46),inset 0 0 20px rgba(255,224,212,.22)}
+.btn-zalo{background:linear-gradient(120deg,rgba(14,104,214,.92) 0%,rgba(34,136,232,.90) 100%);
+  border-color:rgba(155,212,255,.52);color:#f5faff;box-shadow:0 8px 22px rgba(14,102,210,.30),inset 0 0 12px rgba(255,255,255,.10)}
+.btn-zalo:hover{border-color:rgba(196,230,255,.8);box-shadow:0 10px 28px rgba(24,126,228,.40),inset 0 0 14px rgba(255,255,255,.14)}
+.btn-ghost{background:rgba(30,12,26,.62)}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.ripple{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,210,226,.50),rgba(255,210,226,0) 65%);
+  transform:scale(0);pointer-events:none;animation:rippleGo .65s ease-out forwards}
+@keyframes rippleGo{to{transform:scale(3.4);opacity:0}}
+
+/* ============================================================
+   GRID DANH MỤC CÀY THUÊ
+   ============================================================ */
+.section-title{display:flex;align-items:center;gap:14px;margin:6px 0 22px}
+.section-title h2{font-size:clamp(19px,4vw,26px);font-weight:800;letter-spacing:.16em;
+  background:linear-gradient(180deg,#fffaf5,#ffc4dc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.section-title .st-line{flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+.section-title .st-star{width:12px;height:12px;flex:none;background:linear-gradient(180deg,#fff4eb,#ff9ac2);
+  clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);
+  filter:drop-shadow(0 0 5px rgba(255,172,206,.85))}
+#serviceGrid{position:relative;width:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:16px;align-items:start}
+
+.cat-card{position:relative;border-radius:var(--r);overflow:hidden;min-width:0;
+  background:rgba(24,10,22,.84);
+  border:1px solid var(--line);
+  box-shadow:0 10px 28px rgba(10,3,9,.46), inset 0 1px 0 rgba(255,214,228,.08);
+  transition:border-color .24s var(--ease),box-shadow .24s var(--ease),opacity .24s var(--ease)}
+.cat-card::before{content:"";position:absolute;inset:0;border-radius:var(--r);pointer-events:none;
+  background:radial-gradient(120% 60% at 18% 0%,rgba(255,168,200,.10),transparent 55%);
+  opacity:0;transition:opacity .26s var(--ease)}
+.cat-card:hover{border-color:var(--line2);box-shadow:0 14px 34px rgba(10,3,9,.54),0 0 24px rgba(240,110,166,.14)}
+.cat-card:hover::before{opacity:1}
+.cat-card.dimmed{opacity:.82}
+/* Trạng thái mở danh mục do #accRules trong 07_grid.html (radio :checked ~ card) */
+
+.cc-head{position:relative;display:flex;align-items:center;gap:13px;width:100%;text-align:left;
+  padding:16px 16px;border-radius:var(--r);z-index:1}
+.cc-icon{flex:none;width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(140deg,rgba(92,32,66,.84),rgba(38,14,32,.88));
+  border:1px solid var(--line2);box-shadow:inset 0 0 16px rgba(255,154,194,.12),0 0 14px rgba(240,116,168,.12);
+  transition:transform .4s var(--ease),box-shadow .3s}
+.cc-icon svg{width:24px;height:24px;stroke:var(--cyan);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;
+  filter:drop-shadow(0 0 6px rgba(255,154,194,.62))}
+.cat-card:hover .cc-icon{transform:rotate(-6deg) scale(1.06);box-shadow:inset 0 0 18px rgba(255,166,202,.18),0 0 22px rgba(240,114,168,.28)}
+
+.cc-titles{flex:1;min-width:0}
+.cc-name{display:block;font-weight:800;font-size:15.5px;letter-spacing:.1em;color:#fff6f8}
+.cc-desc{display:block;font-size:12px;color:var(--silver);opacity:.8;margin-top:2px}
+.chip-note{display:inline-block;margin-top:6px;padding:2.5px 10px;border-radius:999px;font-size:10.5px;letter-spacing:.04em;
+  color:#ffe4be;background:rgba(255,190,80,.10);border:1px solid rgba(255,194,87,.32)}
+.cc-count{flex:none;min-width:30px;text-align:center;padding:3px 8px;border-radius:999px;font-size:11.5px;font-weight:700;color:#ffd9e8;
+  background:rgba(232,102,158,.18);border:1px solid rgba(255,168,204,.34)}
+.cc-chev{flex:none;width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  color:var(--silver);background:rgba(48,20,42,.72);border:1px solid var(--line);transition:.4s var(--ease)}
+.cc-chev svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+
+/* Accordion: JS + checkbox dự phòng — mở ngay lập tức, bấm lần nữa thu gọn lại */
+.cc-head{position:relative;z-index:2;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;outline:none}
+.cc-head > *{pointer-events:none}
+.cc-head:focus-visible{box-shadow:0 0 0 2px var(--cyan),0 0 18px rgba(255,154,194,.38)}
+.cc-body{display:none;position:relative;z-index:2}
+.cc-body-inner{}
+@keyframes ccIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+.cat-card.is-open{border-color:rgba(255,162,202,.56);box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 42px rgba(235,108,162,.24),inset 0 0 26px rgba(76,200,255,.08);z-index:10;transform:none}
+.cat-card.is-open::before{opacity:1}
+.cat-card.is-open .cc-icon{transform:rotate(-6deg) scale(1.06);box-shadow:0 0 26px rgba(240,114,168,.32),inset 0 0 18px rgba(255,172,202,.15)}
+.cat-card.is-open .cc-chev{transform:rotate(180deg);color:var(--cyan);border-color:var(--line2);box-shadow:0 0 12px rgba(255,154,194,.28)}
+.cat-card.is-open .cc-body{display:block;animation:ccIn .18s var(--ease)}
+.cat-card.is-open .svc-row{opacity:1;transform:none}
+/* Panel đặt đơn ngay trong bảng giá — hoạt động cả khi JS bị chặn */
+.ui-acc,.ui-op{position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;margin:0;padding:0;border:0;pointer-events:none;clip-path:inset(50%);overflow:hidden}
+.order-panel{display:none;flex-basis:100%;margin-top:6px;width:100%;z-index:30;
+  padding:13px 13px 12px;border-radius:14px;text-align:left;cursor:default;
+  background:linear-gradient(160deg,rgba(36,15,32,.97),rgba(20,8,18,.98));
+  border:1px solid rgba(255,176,208,.34);
+  box-shadow:0 20px 50px rgba(0,0,0,.65),0 0 26px rgba(255,164,196,.20)}
+.op-head{font-size:13px;color:#f6e0e9;margin-bottom:9px;line-height:1.5}
+.op-head .op-price{color:#ffd6a3}
+.op-tk,.op-mk{width:100%;padding:10px 12px;border-radius:10px;margin-bottom:8px;font-size:15px;
+  font-family:inherit;background:rgba(24,10,22,.90);border:1px solid var(--line);color:#fff6f8;outline:none}
+.op-tk:focus,.op-mk:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(255,154,194,.16)}
+.op-note{font-size:11.5px;color:var(--silver);opacity:.85;line-height:1.5;margin:4px 0 9px}
+.op-zalo{width:100%;padding:11px 14px;font-size:13.5px;text-align:center}
+.ui-op:checked ~ .order-panel{display:block}
+.ui-op:checked ~ .btn-order{box-shadow:0 0 22px rgba(240,110,162,.46);border-color:rgba(255,180,212,.68)}
+.cc-body-pad{padding:0 16px 16px}
+
+.svc-group{margin-bottom:10px}
+.svc-group h4{font-size:11.5px;letter-spacing:.22em;color:#ffbdd7;font-weight:700;margin:8px 2px 6px;
+  display:flex;align-items:center;gap:8px}
+.svc-group h4::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,168,204,.34),transparent)}
+.svc-row{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:9.5px 12px;border-radius:12px;margin-bottom:7px;
+  background:rgba(32,14,28,.76);border:1px solid rgba(255,188,214,.20);
+  opacity:1;transform:none;
+  transition:border-color .22s,background .22s}
+.svc-row:hover{border-color:var(--line2);background:rgba(56,22,48,.78)}
+.svc-name{flex:1;min-width:0;font-size:13.8px;color:#fff2f5;line-height:1.45;overflow-wrap:anywhere}
+.svc-price{flex:none;font-weight:800;font-size:13.5px;color:#ffd6a3;white-space:nowrap;
+  text-shadow:0 0 10px rgba(255,154,194,.48)}
+.svc-price.small{font-size:12px}
+.btn-order{position:relative;overflow:hidden;flex:none;display:inline-flex;align-items:center;gap:6px;
+  padding:7px 14px;border-radius:10px;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:#fff6f8;
+  background:linear-gradient(120deg,rgba(196,64,118,.90),rgba(228,128,118,.86));
+  border:1px solid rgba(255,190,214,.46);box-shadow:0 0 12px rgba(224,90,146,.24);
+  transition:transform .16s var(--ease),box-shadow .3s}
+.btn-order:hover{box-shadow:0 0 22px rgba(240,114,168,.42)}
+.btn-order:active{transform:scale(.92)}
+.btn-order svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.cc-empty{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 12px;text-align:center;
+  color:var(--silver);font-size:13.5px}
+.cc-empty .btn{margin-top:4px}
+
+/* ============================================================
+   VIEW HEAD (FRUIT / THÔNG TIN)
+   ============================================================ */
+.view-head{text-align:center;padding:26px 0 34px;position:relative}
+.view-head .hero-glow{height:190px}
+.view-title{position:relative;font-size:clamp(30px,8vw,54px);font-weight:800;letter-spacing:.18em;padding-left:.18em;line-height:1.1;
+  background:linear-gradient(180deg,#fff 25%,#a8dcff 70%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 26px rgba(90,200,255,.35))}
+.view-sub{position:relative;margin-top:12px;color:#f2dbe4;font-size:14.5px;max-width:520px;margin-left:auto;margin-right:auto}
+.view-badge{position:relative;display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:8px 18px;border-radius:999px;
+  font-size:12.5px;font-weight:700;letter-spacing:.14em;color:#ffe4be;
+  background:rgba(255,190,80,.10);border:1px solid rgba(255,194,87,.4);
+  box-shadow:0 0 18px rgba(255,180,70,.15);}
+.view-badge svg{width:14px;height:14px;stroke:var(--amber);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* — Fruit grid — */
+#fruitGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px;max-width:880px;margin:0 auto}
+.fruit-card{position:relative;border-radius:var(--r);padding:24px 14px 20px;text-align:center;overflow:hidden;
+  background:linear-gradient(160deg,rgba(28,12,25,.76),rgba(18,8,16,.82));
+  border:1px solid var(--line);
+  box-shadow:0 10px 28px rgba(10,3,9,.46), inset 0 0 20px rgba(255,172,140,.05);
+  transition:transform .3s var(--ease),box-shadow .35s,border-color .35s}
+.fruit-card:hover{border-color:var(--line2);box-shadow:0 20px 50px rgba(0,0,0,.5),0 0 30px rgba(240,110,166,.18)}
+
+.fruit-img{width:92px;height:92px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 35% 30%,rgba(116,42,82,.56),rgba(26,10,24,.92));
+  border:1px solid var(--line2);box-shadow:0 0 24px rgba(235,108,162,.18), inset 0 0 22px rgba(76,200,255,.08)}
+.fruit-img svg{width:44px;height:44px;stroke:rgba(255,176,210,.62);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.fruit-card.ghost .fruit-img svg{opacity:.62}
+.fruit-name{font-weight:700;font-size:14.5px;letter-spacing:.06em;color:#f8e2eb}
+.fruit-card.ghost .fruit-name{color:#c8a4b5}
+.fruit-tag{margin-top:8px;font-size:11px;letter-spacing:.1em;color:var(--silver);opacity:.6}
+.fruit-empty-note{text-align:center;margin-top:26px;color:var(--silver);font-size:13.5px;opacity:.85}
+.fruit-empty-note b{color:#ffbed8}
+
+/* — Info view — */
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:20px}
+.info-card{position:relative;overflow:hidden;border-radius:var(--r);padding:24px 22px;
+  background:linear-gradient(155deg,rgba(28,12,25,.76),rgba(18,8,16,.82));
+  border:1px solid var(--line);
+  box-shadow:0 10px 28px rgba(10,3,9,.46), inset 0 0 22px rgba(255,172,140,.05);
+  transition:border-color .3s,box-shadow .35s}
+.info-card:hover{border-color:var(--line2);box-shadow:0 20px 52px rgba(0,0,0,.5),0 0 30px rgba(76,190,255,.13)}
+.i-ico{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;
+  background:linear-gradient(140deg,rgba(92,32,66,.84),rgba(38,14,32,.88));
+  border:1px solid var(--line2);box-shadow:inset 0 0 14px rgba(76,200,255,.1)}
+.i-ico svg{width:22px;height:22px;stroke:var(--cyan);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;
+  filter:drop-shadow(0 0 5px rgba(255,154,194,.62))}
+.i-title{font-weight:800;font-size:16.5px;letter-spacing:.1em;margin-bottom:10px;
+  background:linear-gradient(180deg,#fffaf5,#ffc4dc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.i-text{font-size:13.8px;color:#f2dbe4;line-height:1.75}
+.i-text b{color:#fff6f8}
+.i-text .hl{color:#ffd6a3}
+.i-list{list-style:none;margin-top:8px;display:grid;gap:8px}
+.i-list li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#f3dce6}
+.i-list li::before{content:"◆";flex:none;color:var(--purple);font-size:9px;margin-top:5px;text-shadow:0 0 6px rgba(245,180,136,.82)}
+.dev-slot{display:flex;align-items:center;gap:14px;padding:13px 15px;border-radius:14px;margin-top:10px;
+  background:rgba(38,16,34,.66);border:1px dashed rgba(255,184,212,.28)}
+.dev-slot + .dev-slot{margin-top:10px}
+.dev-avatar{flex:none;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 35% 30%,rgba(116,42,82,.56),rgba(26,10,24,.92));
+  border:1px solid var(--line2)}
+.dev-avatar svg{width:20px;height:20px;stroke:rgba(255,176,210,.72);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.dev-name{font-weight:700;font-size:14px;color:#fcebf2}
+.dev-role{font-size:11.5px;color:var(--silver);opacity:.7;letter-spacing:.06em}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+
+/* ============================================================
+   MODAL — POPUP ĐẶT DỊCH VỤ
+   ============================================================ */
+#orderModal{position:fixed;top:0;left:0;width:100%;height:100%;height:100dvh;z-index:80;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+  padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));
+  visibility:hidden;pointer-events:none}
+body.modal-open #orderModal{visibility:visible;pointer-events:auto}
+.modal-back{position:absolute;inset:0;background:rgba(16,6,14,.74);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  opacity:0;transition:opacity .4s var(--ease)}
+body.modal-open .modal-back{opacity:1}
+.modal-card{position:relative;width:min(500px,100%);max-height:92vh;max-height:92dvh;overflow-y:auto;
+  border-radius:22px;padding:22px;
+  background:linear-gradient(165deg,rgba(32,14,28,.94),rgba(18,7,16,.96));
+  border:1px solid rgba(255,176,208,.34);
+  -webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);
+  box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 50px rgba(255,164,196,.20), inset 0 0 30px rgba(60,140,255,.05);
+  opacity:0;transform:translateY(34px) scale(.92);
+  transition:opacity .42s var(--ease),transform .42s var(--ease)}
+body.modal-open .modal-card{opacity:1;transform:translateY(0) scale(1)}
+.m-head{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.m-head .m-ico{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(140deg,rgba(96,34,68,.88),rgba(40,15,34,.92));
+  border:1px solid var(--line2);box-shadow:0 0 16px rgba(235,108,162,.20)}
+.m-head .m-ico svg{width:19px;height:19px;stroke:var(--cyan);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.m-head h3{flex:1;font-size:16.5px;font-weight:800;letter-spacing:.1em;
+  background:linear-gradient(180deg,#fffaf5,#ffc4dc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.m-close{flex:none;overflow:hidden;width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+  color:var(--silver);background:rgba(48,20,42,.78);border:1px solid var(--line);transition:.28s var(--ease)}
+.m-close:hover{color:var(--white);border-color:var(--line2);box-shadow:0 0 14px rgba(255,154,194,.32);transform:rotate(90deg)}
+.m-close:active{transform:rotate(90deg) scale(.9)}
+.m-close svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.m-svc{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 16px;border-radius:14px;margin-bottom:16px;
+  background:rgba(36,15,32,.74);border:1px solid var(--line)}
+.m-cat{font-size:10.5px;font-weight:700;letter-spacing:.2em;color:#ffbdd7;padding:3px 10px;border-radius:999px;
+  background:rgba(232,102,158,.18);border:1px solid rgba(255,168,204,.34)}
+.m-name{font-size:15.5px;font-weight:700;color:#fff;flex:1;min-width:120px}
+.m-price{font-size:16px;font-weight:800;color:#ffd6a3;text-shadow:0 0 12px rgba(255,154,194,.52)}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:12px;letter-spacing:.1em;color:var(--silver);margin-bottom:7px}
+.field input,.field textarea{width:100%;padding:12px 15px;border-radius:12px;font-size:16px;color:#fff6f8;
+  background:rgba(24,10,22,.86);border:1px solid var(--line);outline:none;
+  transition:border-color .3s,box-shadow .3s;-webkit-appearance:none;appearance:none}
+.field input::placeholder,.field textarea::placeholder{color:#a98295}
+.field input:focus,.field textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(255,172,202,.15),0 0 18px rgba(235,108,162,.20)}
+.field textarea{min-height:76px;resize:vertical}
+.pass-wrap{position:relative}
+.pass-wrap input{padding-right:52px}
+.pass-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;color:var(--silver);
+  transition:color .25s,background .25s,box-shadow .25s}
+.pass-toggle:hover{color:var(--cyan);background:rgba(232,102,158,.18);box-shadow:0 0 12px rgba(255,154,194,.28)}
+.pass-toggle:active{transform:translateY(-50%) scale(.9)}
+.pass-toggle svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.m-actions{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.m-note{margin-top:14px;font-size:12px;color:var(--silver);opacity:.8;line-height:1.65;text-align:center}
+.m-note b{color:#ffe4be}
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+#toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));z-index:90;
+  transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  padding:12px 22px;border-radius:999px;font-size:13.5px;font-weight:600;color:#fff5f8;
+  background:rgba(34,14,30,.94);border:1px solid var(--line2);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  box-shadow:0 14px 40px rgba(0,0,0,.55),0 0 26px rgba(235,108,162,.24);
+  transition:opacity .4s var(--ease),transform .4s var(--ease);max-width:calc(100vw - 32px);text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer{position:relative;z-index:5;border-top:1px solid var(--line);margin-top:30px;
+  padding:34px var(--pad) calc(30px + env(safe-area-inset-bottom,0px));
+  background:linear-gradient(180deg,rgba(5,10,22,.4),rgba(3,6,14,.8))}
+.foot-in{max-width:var(--maxw);margin:0 auto;text-align:center}
+.foot-brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:16px;letter-spacing:.26em;
+  background:linear-gradient(180deg,#fffaf5,#ffb4d2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.foot-brand .logo-star{width:10px;height:10px}
+.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px 0}
+.foot-link{padding:8px 16px;border-radius:999px;font-size:12.5px;letter-spacing:.1em;color:#f2dbe4;
+  background:rgba(32,14,28,.70);border:1px solid var(--line);transition:.28s}
+.foot-link:hover{color:#fff;border-color:var(--line2);box-shadow:0 0 16px rgba(235,108,162,.20)}
+.foot-note{font-size:11.5px;color:#b896a6;line-height:1.8}
+/* ============================================================
+   ANIMATION XUẤT HIỆN — SCROLL REVEAL & BOOT ENTRANCE
+   ============================================================ */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .52s var(--ease) var(--d,0ms),transform .52s var(--ease) var(--d,0ms)}
+.reveal.in{opacity:1;transform:none}
+@media (pointer:coarse){
+  .reveal{transform:translateY(18px)}
+}
+/* Entrance khi boot xong — các thành phần xuất hiện lần lượt */
+.enter{opacity:0;transform:translateY(14px)}
+body.booted .enter{animation:enterUp .6s var(--ease) forwards;animation-delay:var(--d,0ms)}
+@keyframes enterUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (pointer:coarse){
+  .enter{filter:none;transform:translateY(14px)}
+  body.booted .enter{animation-name:enterUpMob}
+  @keyframes enterUpMob{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+}
+body.booted .enter-1{--d:.05s}
+body.booted .enter-2{--d:.16s}
+body.booted .enter-3{--d:.27s}
+body.booted .enter-4{--d:.38s}
+body.booted .enter-5{--d:.49s}
+body.booted .enter-6{--d:.60s}
+body.booted .enter-7{--d:.71s}
+body.booted.quick .enter{animation-duration:.5s}
+body.booted.quick .enter-1{--d:.02s}
+body.booted.quick .enter-2{--d:.07s}
+body.booted.quick .enter-3{--d:.12s}
+body.booted.quick .enter-4{--d:.17s}
+body.booted.quick .enter-5{--d:.22s}
+body.booted.quick .enter-6{--d:.27s}
+body.booted.quick .enter-7{--d:.32s}
+
+/* ============================================================
+   CHUYỂN VIEW — FADE + BLUR + SLIDE + SCALE
+   ============================================================ */
+.view{display:none}
+#r-services:checked ~ main #view-services,
+#r-fruit:checked ~ main #view-fruit,
+#r-info:checked ~ main #view-info{display:block;animation:viewIn .55s var(--ease)}
+@keyframes viewIn{from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}}
+
+/* ============================================================
+   RESPONSIVE — ĐIỆN THOẠI / IPHONE / SAFARI
+   ============================================================ */
+@media (min-width:640px){
+  .logo-sub{display:block}
+  .n-list{grid-template-columns:repeat(3,1fr);gap:12px}
+  .n-list li{font-size:13.5px}
+  .notice-card{align-items:center}
+}
+@media (max-width:1024px){
+}
+@media (max-width:640px){
+  main{padding-top:calc(76px + env(safe-area-inset-top,0px))}
+  .hero{padding:22px 0 34px}
+  .cc-icon{width:44px;height:44px}
+  .cc-icon svg{width:21px;height:21px}
+  .svc-row{gap:8px;padding:9px 10px}
+  .svc-price{font-size:12.5px}
+  .btn-order{padding:6.5px 11px;font-size:11.5px}
+  .btn-order span{display:none}
+  #serviceGrid{grid-template-columns:1fr 1fr}
+  #fruitGrid{grid-template-columns:repeat(2,1fr)}
+  .info-grid{grid-template-columns:1fr}
+  .modal-card{padding:18px}
+}
+@media (max-width:480px){
+  #serviceGrid{grid-template-columns:1fr}
+  .cc-head{padding:14px 13px}
+  .cc-name{font-size:14.5px}
+  .notice-card{padding:14px 13px;gap:12px}
+  .n-title{font-size:13px}
+  .n-list li{font-size:13px}
+  .menu-item{padding:13px 13px}
+  #introSkip{right:12px;padding:8px 14px;font-size:12px}
+}
+@media (max-width:380px){
+  .cc-count{display:none}
+}
+
+/* Ưu tiên trải nghiệm ít chuyển động */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;scroll-behavior:auto !important}
+  #intro{display:none}
+  .reveal,.enter{opacity:1;transform:none}
+}
+
+/* ============================================================
+   DỰ PHÒNG KHI JAVASCRIPT BỊ CHẶN
+   (mở file trong app xem trước / trình xem offline vẫn đọc được,
+    bảng giá vẫn hiển thị đầy đủ)
+   ============================================================ */
+html:not(.js-on) #intro{display:none !important}
+html:not(.js-on) .enter{opacity:1 !important;transform:none !important}
+html:not(.js-on) .reveal{opacity:1 !important;transform:none !important;transition:none !important}
+html:not(.js-on) .svc-row{opacity:1 !important;transform:none !important;transition:none !important}
+html:not(.js-on) .menu-item{opacity:1 !important;transform:none !important}
+html:not(.js-on) #orderModal{display:none !important}
+html:not(.js-on) #btnCopyZalo{display:none !important}
+
+/* ============================================================
+   TỰ PHỤC HỒI NẾU SCRIPT CHẾT GIỮA CHỪNG
+   (intro không thể "kẹt" che trang, nội dung luôn tự hiện)
+   ============================================================ */
+body:not(.booted) #intro{animation:introOut .45s ease 3.0s forwards}
+body:not(.booted) .enter{animation:enterUp .6s var(--ease) 3.2s forwards}
+body:not(.booted) .reveal{animation:revealAuto .6s ease 3.6s forwards}
+body:not(.booted) .svc-row{opacity:1;transform:none}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+@keyframes revealAuto{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+/* ============================================================
+   VIDEO NỀN CHUYỂN ĐỘNG — TOÀN MÀN HÌNH (IPHONE / ANDROID / DESKTOP)
+   ============================================================ */
+.video-bg{
+  position:fixed;top:0;left:0;width:100%;height:100%;height:100lvh;
+  z-index:0;overflow:hidden;pointer-events:none;
+  contain:strict;
+  transform:translate3d(0,0,0);-webkit-transform:translate3d(0,0,0);
+  background:radial-gradient(120% 90% at 22% 12%, #3a1a2c 0%, var(--bg) 54%, #0d050c 100%);
+}
+.bg-video{
+  position:absolute;top:0;left:0;width:100%;height:100%;
+  object-fit:cover;object-position:center center;
+  opacity:1;
+  transform:translate3d(0,0,0);
+  -webkit-transform:translate3d(0,0,0);
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  pointer-events:none;
+}
+/* Lớp phủ tối đồng đều — giữ độ sáng video ổn định tuyệt đối khi cuộn trang */
+.video-scrim{
+  position:absolute;top:0;left:0;width:100%;height:100%;z-index:2;pointer-events:none;
+  background:rgba(20,8,18,.44);
+  transform:translate3d(0,0,0);-webkit-transform:translate3d(0,0,0);
+}
+
+/* Tăng độ tương phản chữ & thẻ giao diện phía trên video */
+.notice-card,.info-card,.fruit-card{
+  background:rgba(24,10,22,.84);
+}
+.hero-title,.hero-sub,.hero-desc{
+  text-shadow:0 4px 22px rgba(0,0,0,.72);
+}
+.hchip{background:rgba(32,14,28,.76)}
+footer{position:relative;z-index:5;width:100%;overflow-x:clip;background:rgba(20,8,18,.86)}
+body.modal-open{overflow:hidden}
+@media (prefers-reduced-motion:reduce){
+  .bg-video{display:none !important}
+}
+</style>
+</head>
+<body>
+<!-- ===== INPUTS ĐIỀU KHIỂN THUẦN HTML (hoạt động cả khi JS bị chặn) ===== -->
+<input type="checkbox" id="menuToggle" class="ui-input" aria-hidden="true">
+<input type="radio" name="view" id="r-services" class="ui-input" checked>
+<input type="radio" name="view" id="r-fruit" class="ui-input">
+<input type="radio" name="view" id="r-info" class="ui-input">
+
+<noscript>
+<style>
+.nojs-banner{position:fixed;bottom:0;left:0;right:0;z-index:999;display:flex;gap:12px;align-items:center;
+  padding:12px 16px;background:linear-gradient(120deg,rgba(30,20,8,.97),rgba(40,26,10,.97));
+  border-top:1px solid rgba(255,194,87,.45);color:#ffe3ad;font-size:13px;line-height:1.5;
+  pointer-events:none;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.nojs-banner .ico{flex:none;font-size:20px;filter:drop-shadow(0 0 6px rgba(255,180,70,.8))}
+.nojs-banner b{color:#fff}
+</style>
+<div class="nojs-banner">
+  <span class="ico">⚠️</span>
+  <span><b>Lưu ý:</b> app đang mở file đã chặn JavaScript — bạn vẫn <b>xem giá &amp; bấm Đặt bình thường</b>
+  (một số hiệu ứng sẽ tắt). Mở bằng Chrome/Safari để có trải nghiệm đầy đủ.</span>
+</div>
+</noscript>
+
+<!-- ================= INTRO ĐỒNG BỘ VIDEO NỀN ================= -->
+<div id="intro" aria-hidden="true">
+  <div class="intro-sun"></div>
+  <div class="intro-mist"></div>
+  <div class="intro-motes">
+    <span class="mote m-lg" style="left:16%;top:24%;animation-delay:.1s"></span>
+    <span class="mote" style="left:78%;top:20%;animation-delay:.45s"></span>
+    <span class="mote m-sm" style="left:64%;top:38%;animation-delay:.8s"></span>
+    <span class="mote m-sm" style="left:28%;top:62%;animation-delay:.3s"></span>
+    <span class="mote m-lg" style="left:84%;top:58%;animation-delay:1.1s"></span>
+    <span class="mote" style="left:14%;top:74%;animation-delay:.65s"></span>
+    <span class="mote m-sm" style="left:46%;top:16%;animation-delay:1.3s"></span>
+    <span class="mote" style="left:58%;top:76%;animation-delay:.95s"></span>
+  </div>
+  <div class="intro-brand">
+    <h1 id="introLogo" aria-label="LEVI"></h1>
+    <div class="intro-line"></div>
+    <p>BLOX FRUIT SERVICES</p>
+  </div>
+  <button id="introSkip" type="button">Bỏ qua ▸</button>
+</div>
+
+<!-- ================= VIDEO NỀN CHUYỂN ĐỘNG ================= -->
+<div class="video-bg" aria-hidden="true">
+  <video id="bgVideo" class="bg-video" autoplay muted loop playsinline webkit-playsinline preload="metadata" disablepictureinpicture disableremoteplayback aria-hidden="true">
+    <source src="https://files.catbox.moe/n68qh9.mp4" type="video/mp4">
+  </video>
+  <div class="video-scrim"></div>
+</div>
+
+<!-- ================= HEADER ================= -->
+<header id="topbar">
+  <label class="icon-btn enter enter-1" for="menuToggle" id="menuBtn" aria-label="Mở menu">
+    <span class="bars"><i></i><i></i><i></i></span>
+  </label>
+  <label class="logo-pill enter enter-1" for="r-services" id="logoBtn" aria-label="Về trang chủ">
+    <span class="logo-star"></span>
+    <span class="logo-text">LEVI</span>
+    <span class="logo-sub">BLOX FRUIT<br>SERVICES</span>
+  </label>
+</header>
+
+<!-- ================= DRAWER MENU ================= -->
+<label id="drawerBackdrop" for="menuToggle"></label>
+<nav id="drawer" aria-label="Menu chính">
+  <div class="drawer-head">
+    <span class="logo-star"></span>
+    <div>
+      <h2>LEVI</h2>
+      <small>BLOX FRUIT SERVICES</small>
+    </div>
+  </div>
+  <label class="menu-item active" for="r-services">
+    <span class="m-ico"><svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="8" rx="4"/><path d="M8.5 12v2M7.5 13h2"/><circle cx="15.2" cy="12.3" r=".6"/><circle cx="17.4" cy="14.1" r=".6"/></svg></span>
+    <span class="m-txt"><span class="m-title">CÀY THUÊ</span><span class="m-sub">Dịch vụ &amp; bảng giá</span></span>
+    <span class="m-arrow"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+  </label>
+  <label class="menu-item" for="r-fruit">
+    <span class="m-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="6.5"/><path d="M12 7c0-2.2 1.6-4 3.4-4.6"/><path d="M12 10.5a3 3 0 0 1 3-3"/></svg></span>
+    <span class="m-txt"><span class="m-title">FRUIT</span><span class="m-sub">Kho trái ác quỷ</span></span>
+    <span class="m-arrow"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+  </label>
+  <label class="menu-item" for="r-info">
+    <span class="m-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5"/><ellipse cx="12" cy="12" rx="9.5" ry="3.4" transform="rotate(-18 12 12)"/><circle cx="12" cy="12" r=".7"/></svg></span>
+    <span class="m-txt"><span class="m-title">THÔNG TIN</span><span class="m-sub">Dev &amp; liên hệ</span></span>
+    <span class="m-arrow"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+  </label>
+  <div class="drawer-foot">
+    Hỗ trợ nhanh qua Zalo:<br>
+    <a class="foot-zalo" id="drawerZalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      Zalo LEVI
+    </a>
+  </div>
+</nav>
+
+<!-- ================= MAIN ================= -->
+<main id="main">
+
+  <!-- KHUNG LƯU Ý -->
+  <div id="noticeBox">
+    <div class="notice-card enter enter-2">
+      <div class="n-ico"><svg viewBox="0 0 24 24"><path d="M12 3.5 2.7 19.5h18.6z"/><path d="M12 9.5v5"/><circle cx="12" cy="17" r=".4"/></svg></div>
+      <div class="n-body">
+        <div class="n-title"><span class="n-dot"></span>⚠️ LƯU Ý TRƯỚC KHI SỬ DỤNG DỊCH VỤ</div>
+        <ul class="n-list">
+          <li><span><b>Gắn Gmail</b>, đừng gắn 2 Step (lấy).</span></li>
+          <li><span><b>Gắn mã PIN</b>, không gắn mã PIN sẽ không chịu trách nhiệm.</span></li>
+          <li><span><b>Đưa tiền trước</b>, cày sao không đủ cày trước lấy tiền sau.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ VIEW: CÀY THUÊ ============ -->
+  <section class="view" id="view-services">
+    <div class="hero">
+      <div class="hero-glow"></div>
+      <h1 class="hero-title enter enter-3">LEVI</h1>
+      <p class="hero-sub enter enter-3">BLOX FRUIT SERVICES</p>
+      <p class="hero-desc enter enter-4">Hệ thống cày thuê Blox Fruit — nhanh chóng, uy tín, giá rõ ràng.<br>Chọn một danh mục để xem bảng giá chi tiết.</p>
+      <div class="hero-chips enter enter-4">
+        <span class="hchip">⚡ 11 danh mục dịch vụ</span>
+        <span class="hchip">🛡 Cày an toàn, đúng tiến độ</span>
+        <span class="hchip">💬 Hỗ trợ qua Zalo</span>
+      </div>
+      <div class="hero-cta enter enter-5">
+        <a class="btn btn-primary" href="#serviceGrid" id="btnExplore">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+          Khám phá dịch vụ
+        </a>
+      </div>
+      <div class="scroll-hint enter enter-6">
+        <svg viewBox="0 0 24 24"><path d="M12 4v14M6 12l6 6 6-6"/></svg>
+        CUỘN XUỐNG
+      </div>
+    </div>
+
+    <div class="section-title reveal">
+      <span class="st-star"></span>
+      <h2>DANH MỤC CÀY THUÊ</h2>
+      <span class="st-line"></span>
+    </div>
+    <div id="serviceGrid"><style id="accRules">
+#acc-level:checked ~ #card-level{border-color:rgba(255,162,202,.56);box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 42px rgba(235,108,162,.24),inset 0 0 26px rgba(255,166,196,.09);z-index:10}
+#acc-level:checked ~ #card-level::before{opacity:1}
+#acc-level:checked ~ #card-level .cc-icon{transform:rotate(-6deg) scale(1.06);box-shadow:0 0 26px rgba(240,114,168,.32),inset 0 0 18px rgba(255,172,202,.15)}
+#acc-level:checked ~ #card-level .cc-chev{transform:rotate(180deg);color:var(--cyan);border-color:var(--line2);box-shadow:0 0 12px rgba(255,154,194,.28)}
+#acc-level:checked ~ #card-level .cc-body{display:block;animation:ccIn .18s var(--ease)}
+#acc-level:checked ~ #card-level .svc-row{opacity:1;transform:none}
+#acc-mastery:checked ~ #card-mastery{border-color:rgba(255,162,202,.56);box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 42px rgba(235,108,162,.24),inset 0 0 26px rgba(255,166,196,.09);z-index:10}
+#acc-mastery:checked ~ #card-mastery::before{opacity:1}
+#acc-mastery:checked ~ #card-mastery .cc-icon{transform:rotate(-6deg) scale(1.06);box-shadow:0 0 26px rgba(240,114,168,.32),inset 0 0 18px rgba(255,172,202,.15)}
+#acc-mastery:checked ~ #card-mastery .cc-chev{transform:rotate(180deg);color:var(--cyan);border-color:var(--line2);box-shadow:0 0 12px rgba(255,154,194,.28)}
+#acc-mastery:checked ~ #card-mastery .cc-body{display:block;animation:ccIn .18s var(--ease)}
+#acc-mastery:checked ~ #card-mastery .svc-row{opacity:1;transform:none}
+#acc-item:checked ~ #card-item{border-color:rgba(255,162,202,.56);box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 42px rgba(235,108,162,.24),inset 0 0 26px rgba(255,166,196,.09);z-index:10}
+#acc-item:checked ~ #card-item::before{opacity:1}
+#acc-item:checked ~ #card-item .cc-icon{transform:rotate(-6deg) scale(1.06);box-shadow:0 0 26px rgba(240,114,168,.32),inset 0 0 18px rgba(255,172,202,.15)}
+#acc-item:checked ~ #card-item .cc-chev{transform:rotate(180deg);color:var(--cyan);border-color:var(--line2);box-shadow:0 0 12px rgba(255,154,194,.28)}
+#acc-item:checked ~ #card-item .cc-body{display:block;animation:ccIn .18s var(--ease)}
+#acc-item:checked ~ #card-item .svc-row{opacity:1;transform:none}
+#acc-sea:checked ~ #card-sea{border-color:rgba(255,162,202,.56);box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 42px rgba(235,108,162,.24),inset 0 0 26px rgba(255,166,196,.09);z-index:10}
+#acc-sea:checked ~ #card-sea::before{opacity:1}
+#acc-sea:checked ~ #card-sea .cc-icon{transform:rotate(-6deg) scale(1.06);box-shadow:0 0 26px rgba(240,114,168,.32),inset 0 0 18px rgba(255,172,202,.15)}
+#acc-sea:checked ~ #card-sea .cc-chev{transform:rotate(180deg);color:var(--cyan);border-color:var(--line2);box-shadow:0 0 12px rgba(255,154,194,.28)}
+#acc-sea:checked ~ #card-sea .cc-body{display:block;animation:ccIn .18s var(--ease)}
+#acc-sea:checked ~ #card-sea .svc-row{opacity:1;transform:none}
+#acc-haki:checked ~ #card-haki{border-color:rgba(255,162,202,.56);box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 42px rgba(235,108,162,.24),inset 0 0 26px rgba(255,166,196,.09);z-index:10}
+#acc-haki:checked ~ #card-haki::before{opacity:1}
+#acc-haki:checked ~ #card-haki .cc-icon{transform:rotate(-6deg) scale(1.06);box-shadow:0 0 26px rgba(240,114,168,.32),inset 0 0 18px rgba(255,172,202,.15)}
+#acc-haki:checked ~ #card-haki .cc-chev{transform:rotate(180deg);color:var(--cyan);border-color:var(--line2);box-shadow:0 0 12px rgba(255,154,194,.28)}
+#acc-haki:checked ~ #card-haki .cc-body{display:block;animation:ccIn .18s var(--ease)}
+#acc-haki:checked ~ #card-haki .svc-row{opacity:1;transform:none}
+#acc-v4:checked ~ #card-v4{border-color:rgba(255,162,202,.56);box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 42px rgba(235,108,162,.24),inset 0 0 26px rgba(255,166,196,.09);z-index:10}
+#acc-v4:checked ~ #card-v4::before{opacity:1}
+#acc-v4:checked ~ #card-v4 .cc-icon{transform:rotate(-6deg) scale(1.06);box-shadow:0 0 26px rgba(240,114,168,.32),inset 0 0 18px rgba(255,172,202,.15)}
+#acc-v4:checked ~ #card-v4 .cc-chev{transform:rotate(180deg);color:var(--cyan);border-color:var(--line2);box-shadow:0 0 12px rgba(255,154,194,.28)}
+#acc-v4:checked ~ #card-v4 .cc-body{display:block;animation:ccIn .18s var(--ease)}
+#acc-v4:checked ~ #card-v4 .svc-row{opacity:1;transform:none}
+#acc-melee:checked ~ #card-melee{border-color:rgba(255,162,202,.56);box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 42px rgba(235,108,162,.24),inset 0 0 26px rgba(255,166,196,.09);z-index:10}
+#acc-melee:checked ~ #card-melee::before{opacity:1}
+#acc-melee:checked ~ #card-melee .cc-icon{transform:rotate(-6deg) scale(1.06);box-shadow:0 0 26px rgba(240,114,168,.32),inset 0 0 18px rgba(255,172,202,.15)}
+#acc-melee:checked ~ #card-melee .cc-chev{transform:rotate(180deg);color:var(--cyan);border-color:var(--line2);box-shadow:0 0 12px rgba(255,154,194,.28)}
+#acc-melee:checked ~ #card-melee .cc-body{display:block;animation:ccIn .18s var(--ease)}
+#acc-melee:checked ~ #card-melee .svc-row{opacity:1;transform:none}
+#acc-awaken:checked ~ #card-awaken{border-color:rgba(255,162,202,.56);box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 42px rgba(235,108,162,.24),inset 0 0 26px rgba(255,166,196,.09);z-index:10}
+#acc-awaken:checked ~ #card-awaken::before{opacity:1}
+#acc-awaken:checked ~ #card-awaken .cc-icon{transform:rotate(-6deg) scale(1.06);box-shadow:0 0 26px rgba(240,114,168,.32),inset 0 0 18px rgba(255,172,202,.15)}
+#acc-awaken:checked ~ #card-awaken .cc-chev{transform:rotate(180deg);color:var(--cyan);border-color:var(--line2);box-shadow:0 0 12px rgba(255,154,194,.28)}
+#acc-awaken:checked ~ #card-awaken .cc-body{display:block;animation:ccIn .18s var(--ease)}
+#acc-awaken:checked ~ #card-awaken .svc-row{opacity:1;transform:none}
+#acc-belli:checked ~ #card-belli{border-color:rgba(255,162,202,.56);box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 42px rgba(235,108,162,.24),inset 0 0 26px rgba(255,166,196,.09);z-index:10}
+#acc-belli:checked ~ #card-belli::before{opacity:1}
+#acc-belli:checked ~ #card-belli .cc-icon{transform:rotate(-6deg) scale(1.06);box-shadow:0 0 26px rgba(240,114,168,.32),inset 0 0 18px rgba(255,172,202,.15)}
+#acc-belli:checked ~ #card-belli .cc-chev{transform:rotate(180deg);color:var(--cyan);border-color:var(--line2);box-shadow:0 0 12px rgba(255,154,194,.28)}
+#acc-belli:checked ~ #card-belli .cc-body{display:block;animation:ccIn .18s var(--ease)}
+#acc-belli:checked ~ #card-belli .svc-row{opacity:1;transform:none}
+#acc-stars:checked ~ #card-stars{border-color:rgba(255,162,202,.56);box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 42px rgba(235,108,162,.24),inset 0 0 26px rgba(255,166,196,.09);z-index:10}
+#acc-stars:checked ~ #card-stars::before{opacity:1}
+#acc-stars:checked ~ #card-stars .cc-icon{transform:rotate(-6deg) scale(1.06);box-shadow:0 0 26px rgba(240,114,168,.32),inset 0 0 18px rgba(255,172,202,.15)}
+#acc-stars:checked ~ #card-stars .cc-chev{transform:rotate(180deg);color:var(--cyan);border-color:var(--line2);box-shadow:0 0 12px rgba(255,154,194,.28)}
+#acc-stars:checked ~ #card-stars .cc-body{display:block;animation:ccIn .18s var(--ease)}
+#acc-stars:checked ~ #card-stars .svc-row{opacity:1;transform:none}
+#acc-dragon:checked ~ #card-dragon{border-color:rgba(255,162,202,.56);box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 42px rgba(235,108,162,.24),inset 0 0 26px rgba(255,166,196,.09);z-index:10}
+#acc-dragon:checked ~ #card-dragon::before{opacity:1}
+#acc-dragon:checked ~ #card-dragon .cc-icon{transform:rotate(-6deg) scale(1.06);box-shadow:0 0 26px rgba(240,114,168,.32),inset 0 0 18px rgba(255,172,202,.15)}
+#acc-dragon:checked ~ #card-dragon .cc-chev{transform:rotate(180deg);color:var(--cyan);border-color:var(--line2);box-shadow:0 0 12px rgba(255,154,194,.28)}
+#acc-dragon:checked ~ #card-dragon .cc-body{display:block;animation:ccIn .18s var(--ease)}
+#acc-dragon:checked ~ #card-dragon .svc-row{opacity:1;transform:none}
+</style>
+<input class="ui-acc" type="checkbox" id="acc-level">
+<div class="cat-card reveal" id="card-level" style="--d:0ms"><label class="cc-head" for="acc-level" role="button" tabindex="0" aria-expanded="false" aria-controls="body-level"><span class="cc-icon"><svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M5 16.5 9.5 10.5l3.5 3L18 8"/><path d="M14.5 8H18v3.5"/></svg></span><span class="cc-titles"><span class="cc-name">LEVEL</span><span class="cc-desc">Cày level nhanh chóng</span></span><span class="cc-count">4</span><span class="cc-chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></label><div class="cc-body" id="body-level"><div class="cc-body-inner"><div class="cc-body-pad"><div class="svc-row" style="--d:0ms"><input class="ui-op" type="checkbox" id="op-level-0"><span class="svc-name">1–2600</span><span class="svc-price">30k</span><label class="btn-order" for="op-level-0" data-cat="LEVEL" data-name="1–2600" data-price="30k"><svg viewBox="0 0 24 24"><path d="M4 6h2.6l2.2 9.2h8.6L20 9H7.4"/><circle cx="9.6" cy="18.4" r="1.3"/><circle cx="16.8" cy="18.4" r="1.3"/></svg><span>Đặt</span></label><div class="order-panel"><div class="op-head">📦 <b>LEVEL</b> — 1–2600 · 💰 <b class="op-price">30k</b></div><input class="op-tk" type="text" placeholder="👤 Tên acc (TK)" autocomplete="off"><input class="op-mk" type="password" placeholder="🔑 Mật khẩu (MK)" autocomplete="off"><p class="op-note">Nhập TK + MK ở trên rồi bấm gửi — admin sẽ xác nhận đơn với bạn qua tin nhắn.</p><a class="btn btn-zalo op-zalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">💬 Gửi đơn qua Zalo</a></div></div><div class="svc-row" style="--d:55ms"><input class="ui-op" type="checkbox" id="op-level-1"><span class="svc-name">1–700</span><span class="svc-price">10k</span><label class="btn-order" for="op-level-1" data-cat="LEVEL" data-name="1–700" data-price="10k"><svg viewBox="0 0 24 24"><path d="M4 6h2.6l2.2 9.2h8.6L20 9H7.4"/><circle cx="9.6" cy="18.4" r="1.3"/><circle cx="16.8" cy="18.4" r="1.3"/></svg><span>Đặt</span></label><div class="order-panel"><div class="op-head">📦 <b>LEVEL</b> — 1–700 · 💰 <b class="op-price">10k</b></div><input class="op-tk" type="text" placeholder="👤 Tên acc (TK)" autocomplete="off"><input class="op-mk" type="password" placeholder="🔑 Mật khẩu (MK)" autocomplete="off"><p class="op-note">Nhập TK + MK ở trên rồi bấm gửi — admin sẽ xác nhận đơn với bạn qua tin nhắn.</p><a class="btn btn-zalo op-zalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">💬 Gửi đơn qua Zalo</a></div></div><div class="svc-row" style="--d:110ms"><input class="ui-op" type="checkbox" id="op-level-2"><span class="svc-name">700–1500</span><span class="svc-price">10k</span><label class="btn-order" for="op-level-2" data-cat="LEVEL" data-name="700–1500" data-price="10k"><svg viewBox="0 0 24 24"><path d="M4 6h2.6l2.2 9.2h8.6L20 9H7.4"/><circle cx="9.6" cy="18.4" r="1.3"/><circle cx="16.8" cy="18.4" r="1.3"/></svg><span>Đặt</span></label><div class="order-panel"><div class="op-head">📦 <b>LEVEL</b> — 700–1500 · 💰 <b class="op-price">10k</b></div><input class="op-tk" type="text" placeholder="👤 Tên acc (TK)" autocomplete="off"><input class="op-mk" type="password" placeholder="🔑 Mật khẩu (MK)" autocomplete="off"><p class="op-note">Nhập TK + MK ở trên rồi bấm gửi — admin sẽ xác nhận đơn với bạn qua tin nhắn.</p><a class="btn btn-zalo op-zalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">💬 Gửi đơn qua Zalo</a></div></div><div class="svc-row" style="--d:165ms"><input class="ui-op" type="checkbox" id="op-level-3"><span class="svc-name">1500–2600</span><span class="svc-price">10k</span><label class="btn-order" for="op-level-3" data-cat="LEVEL" data-name="1500–2600" data-price="10k"><svg viewBox="0 0 24 24"><path d="M4 6h2.6l2.2 9.2h8.6L20 9H7.4"/><circle cx="9.6" cy="18.4" r="1.3"/><circle cx="16.8" cy="18.4" r="1.3"/></svg><span>Đặt</span></label><div class="order-panel"><div class="op-head">📦 <b>LEVEL</b> — 1500–2600 · 💰 <b class="op-price">10k</b></div><input class="op-tk" type="text" placeholder="👤 Tên acc (TK)" autocomplete="off"><input class="op-mk" type="password" placeholder="🔑 Mật khẩu (MK)" autocomplete="off"><p class="op-note">Nhập TK + MK ở trên rồi bấm gửi — admin sẽ xác nhận đơn với bạn qua tin nhắn.</p><a class="btn btn-zalo op-zalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">💬 Gửi đơn qua Zalo</a></div></div></div></div></div></div>
+<input class="ui-acc" type="checkbox" id="acc-mastery">
+<div class="cat-card reveal" id="card-mastery" style="--d:90ms"><label class="cc-head" for="acc-mastery" role="button" tabindex="0" aria-expanded="false" aria-controls="body-mastery"><span class="cc-icon"><svg viewBox="0 0 24 24"><path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1z"/></svg></span><span class="cc-titles"><span class="cc-name">MASTERY</span><span class="cc-desc">Melee · Sword · Fruit · Gun</span></span><span class="cc-count">6</span><span class="cc-chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></label><div class="cc-body" id="body-mastery"><div class="cc-body-inner"><div class="cc-body-pad"><div class="svc-group"><h4>Melee, Sword</h4><div class="svc-row" style="--d:0ms"><input class="ui-op" type="checkbox" id="op-mastery-0"><span class="svc-name">1–300</span><span class="svc-price">10k</span><label class="btn-order" for="op-mastery-0" data-cat="MASTERY" data-name="1–300" data-price="10k"><svg viewBox="0 0 24 24"><path d="M4 6h2.6l2.2 9.2h8.6L20 9H7.4"/><circle cx="9.6" cy="18.4" r="1.3"/><circle cx="16.8" cy="18.4" r="1.3"/></svg><span>Đặt</span></label><div class="order-panel"><div class="op-head">📦 <b>MASTERY</b> — 1–300 · 💰 <b class="op-price">10k</b></div><input class="op-tk" type="text" placeholder="👤 Tên acc (TK)" autocomplete="off"><input class="op-mk" type="password" placeholder="🔑 Mật khẩu (MK)" autocomplete="off"><p class="op-note">Nhập TK + MK ở trên rồi bấm gửi — admin sẽ xác nhận đơn với bạn qua tin nhắn.</p><a class="btn btn-zalo op-zalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">💬 Gửi đơn qua Zalo</a></div></div><div class="svc-row" style="--d:55ms"><input class="ui-op" type="checkbox" id="op-mastery-1"><span class="svc-name">300–600</span><span class="svc-price">15k</span><label class="btn-order" for="op-mastery-1" data-cat="MASTERY" data-name="300–600" data-price="15k"><svg viewBox="0 0 24 24"><path d="M4 6h2.6l2.2 9.2h8.6L20 9H7.4"/><circle cx="9.6" cy="18.4" r="1.3"/><circle cx="16.8" cy="18.4" r="1.3"/></svg><span>Đặt</span></label><div class="order-panel"><div class="op-head">📦 <b>MASTERY</b> — 300–600 · 💰 <b class="op-price">15k</b></div><input class="op-tk" type="text" placeholder="👤 Tên acc (TK)" autocomplete="off"><input class="op-mk" type="password" placeholder="🔑 Mật khẩu (MK)" autocomplete="off"><p class="op-note">Nhập TK + MK ở trên rồi bấm gửi — admin sẽ xác nhận đơn với bạn qua tin nhắn.</p><a class="btn btn-zalo op-zalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">💬 Gửi đơn qua Zalo</a></div></div><div class="svc-row" style="--d:110ms"><input class="ui-op" type="checkbox" id="op-mastery-2"><span class="svc-name">1–600</span><span class="svc-price">30k</span><label class="btn-order" for="op-mastery-2" data-cat="MASTERY" data-name="1–600" data-price="30k"><svg viewBox="0 0 24 24"><path d="M4 6h2.6l2.2 9.2h8.6L20 9H7.4"/><circle cx="9.6" cy="18.4" r="1.3"/><circle cx="16.8" cy="18.4" r="1.3"/></svg><span>Đặt</span></label><div class="order-panel"><div class="op-head">📦 <b>MASTERY</b> — 1–600 · 💰 <b class="op-price">30k</b></div><input class="op-tk" type="text" placeholder="👤 Tên acc (TK)" autocomplete="off"><input class="op-mk" type="password" placeholder="🔑 Mật khẩu (MK)" autocomplete="off"><p class="op-note">Nhập TK + MK ở trên rồi bấm gửi — admin sẽ xác nhận đơn với bạn qua tin nhắn.</p><a class="btn btn-zalo op-zalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">💬 Gửi đơn qua Zalo</a></div></div></div><div class="svc-group"><h4>Fruit, Gun</h4><div class="svc-row" style="--d:165ms"><input class="ui-op" type="checkbox" id="op-mastery-3"><span class="svc-name">1–300</span><span class="svc-price">10k</span><label class="btn-order" for="op-mastery-3" data-cat="MASTERY" data-name="1–300" data-price="10k"><svg viewBox="0 0 24 24"><path d="M4 6h2.6l2.2 9.2h8.6L20 9H7.4"/><circle cx="9.6" cy="18.4" r="1.3"/><circle cx="16.8" cy="18.4" r="1.3"/></svg><span>Đặt</span></label><div class="order-panel"><div class="op-head">📦 <b>MASTERY</b> — 1–300 · 💰 <b class="op-price">10k</b></div><input class="op-tk" type="text" placeholder="👤 Tên acc (TK)" autocomplete="off"><input class="op-mk" type="password" placeholder="🔑 Mật khẩu (MK)" autocomplete="off"><p class="op-note">Nhập TK + MK ở trên rồi bấm gửi — admin sẽ xác nhận đơn với bạn qua tin nhắn.</p><a class="btn btn-zalo op-zalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">💬 Gửi đơn qua Zalo</a></div></div><div class="svc-row" style="--d:220ms"><input class="ui-op" type="checkbox" id="op-mastery-4"><span class="svc-name">300–600</span><span class="svc-price">20k</span><label class="btn-order" for="op-mastery-4" data-cat="MASTERY" data-name="300–600" data-price="20k"><svg viewBox="0 0 24 24"><path d="M4 6h2.6l2.2 9.2h8.6L20 9H7.4"/><circle cx="9.6" cy="18.4" r="1.3"/><circle cx="16.8" cy="18.4" r="1.3"/></svg><span>Đặt</span></label><div class="order-panel"><div class="op-head">📦 <b>MASTERY</b> — 300–600 · 💰 <b class="op-price">20k</b></div><input class="op-tk" type="text" placeholder="👤 Tên acc (TK)" autocomplete="off"><input class="op-mk" type="password" placeholder="🔑 Mật khẩu (MK)" autocomplete="off"><p class="op-note">Nhập TK + MK ở trên rồi bấm gửi — admin sẽ xác nhận đơn với bạn qua tin nhắn.</p><a class="btn btn-zalo op-zalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">💬 Gửi đơn qua Zalo</a></div></div><div class="svc-row" style="--d:275ms"><input class="ui-op" type="checkbox" id="op-mastery-5"><span class="svc-name">1–600</span><span class="svc-price">30k</span><label class="btn-order" for="op-mastery-5" data-cat="MASTERY" data-name="1–600" data-price="30k"><svg viewBox="0 0 24 24"><path d="M4 6h2.6l2.2 9.2h8.6L20 9H7.4"/><circle cx="9.6" cy="18.4" r="1.3"/><circle cx="16.8" cy="18.4" r="1.3"/></svg><span>Đặt</span></label><div class="order-panel"><div class="op-head">📦 <b>MASTERY</b> — 1–600 · 💰 <b class="op-price">30k</b></div><input class="op-tk" type="text" placeholder="👤 Tên acc (TK)" autocomplete="off"><input class="op-mk" type="password" placeholder="🔑 Mật khẩu (MK)" autocomplete="off"><p class="op-note">Nhập TK + MK ở trên rồi bấm gửi — admin sẽ xác nhận đơn với bạn qua tin nhắn.</p><a class="btn btn-zalo op-zalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">💬 Gửi đơn qua Zalo</a></div></div></div></div></div></div></div>
+<input class="ui-acc" type="checkbox" id="acc-item">
+<div class="cat-card reveal" id="card-item" style="--d:180ms"><label class="cc-head" for="acc-item" role="button" tabindex="0" aria-expanded="false" aria-controls="body-item"><span class="cc-icon"><svg viewBox="0 0 24 24"><path d="M4.5 19.5 18 6"/><path d="M14 2.5l7.5 7.5"/><path d="M16.4 4.9l2.7 2.7"/><path d="M2.5 18.5l4 3M6.5 17.5l-1.5 4"/></svg></span><span class="cc-titles"><span class="cc-name">ITEM</span><span class="cc-desc">Kiếm, súng, đai, vật phẩm</span></span><span class="cc-count">10</span><span class="cc-chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></label><div class="cc-body" id="body-item"><div class="cc-body-inner"><div class="cc-body-pad"><div class="svc-row" style="--d:0ms"><input class="ui-op" type="checkbox" id="op-item-0"><span class="svc-name">Yama, Tushita</span><span class="svc-price">5k / 1 cây</span><label class="btn-order" for="op-item-0" data-cat="ITEM" data-name="Yama, Tushita" data-price="5k / 1 cây"><svg viewBox="0 0 24 24"><path d="M4 6h2.6l2.2 9.2h8.6L20 9H7.4"/><circle cx="9.6" cy="18.4" r="1.3"/><circle cx="16.8" cy="18.4" r="1.3"/></svg><span>Đặt</span></label><div class="order-panel"><div class="op-head">📦 <b>ITEM</b> — Yama, Tushita · 💰 <b class="op-price">5k / 1 cây</b></div><input class="op-tk" type="text" placeholder="👤 Tên acc (TK)" autocomplete="off"><input class="op-mk" type="password" placeholder="🔑 Mật khẩu (MK)" autocomplete="off"><p class="op-note">Nhập TK + MK ở trên rồi bấm gửi — admin sẽ xác nhận đơn với bạn qua tin nhắn.</p><a class="btn btn-zalo op-zalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">💬 Gửi đơn qua Zalo</a></div></div><div class="svc-row" style="--d:55ms"><input class="ui-op" type="checkbox" id="op-item-1"><span class="svc-name">Full đai</span><span class="svc-price">10k</span><label class="btn-order" for="op-item-1" data-cat="ITEM" data-name="Full đai" data-price="10k"><svg viewBox="0 0 24 24"><path d="M4 6h2.6l2.2 9.2h8.6L20 9H7.4"/><circle cx="9.6" cy="18.4" r="1.3"/><circle cx="16.8" cy="18.4" r="1.3"/></svg><span>Đặt</span></label><div class="order-panel"><div class="op-head">📦 <b>ITEM</b> — Full đai · 💰 <b class="op-price">10k</b></div><input class="op-tk" type="text" placeholder="👤 Tên acc (TK)" autocomplete="off"><input class="op-mk" type="password" placeholder="🔑 Mật khẩu (MK)" autocomplete="off"><p class="op-note">Nhập TK + MK ở trên rồi bấm gửi — admin sẽ xác nhận đơn với bạn qua tin nhắn.</p><a class="btn btn-zalo op-zalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">💬 Gửi đơn qua Zalo</a></div></div><div class="svc-row" style="--d:110ms"><input class="ui-op" type="checkbox" id="op-item-2"><span class="svc-name">Kiếm rồng</span><span class="svc-price">10k</span><label class="btn-order" for="op-item-2" data-cat="ITEM" data-name="Kiếm rồng" data-price="10k"><svg viewBox="0 0 24 24"><path d="M4 6h2.6l2.2 9.2h8.6L20 9H7.4"/><circle cx="9.6" cy="18.4" r="1.3"/><circle cx="16.8" cy="18.4" r="1.3"/></svg><span>Đặt</span></label><div class="order-panel"><div class="op-head">📦 <b>ITEM</b> — Kiếm rồng · 💰 <b class="op-price">10k</b></div><input class="op-tk" type="text" placeholder="👤 Tên acc (TK)" autocomplete="off"><input class="op-mk" type="password" placeholder="🔑 Mật khẩu (MK)" autocomplete="off"><p class="op-note">Nhập TK + MK ở trên rồi bấm gửi — admin sẽ xác nhận đơn với bạn qua tin nhắn.</p><a class="btn btn-zalo op-zalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">💬 Gửi đơn qua Zalo</a></div></div><div class="svc-row" style="--d:165ms"><input class="ui-op" type="checkbox" id="op-item-3"><span class="svc-name">Súng rồng</span><span class="svc-price">20k</span><label class="btn-order" for="op-item-3" data-cat="ITEM" data-name="Súng rồng" data-price="20k"><svg viewBox="0 0 24 24"><path d="M4 6h2.6l2.2 9.2h8.6L20 9H7.4"/><circle cx="9.6" cy="18.4" r="1.3"/><circle cx="16.8" cy="18.4" r="1.3"/></svg><span>Đặt</span></label><div class="order-panel"><div class="op-head">📦 <b>ITEM</b> — Súng rồng · 💰 <b class="op-price">20k</b></div><input class="op-tk" type="text" placeholder="👤 Tên acc (TK)" autocomplete="off"><input class="op-mk" type="password" placeholder="🔑 Mật khẩu (MK)" autocomplete="off"><p class="op-note">Nhập TK + MK ở trên rồi bấm gửi — admin sẽ xác nhận đơn với bạn qua tin nhắn.</p><a class="btn btn-zalo op-zalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">💬 Gửi đơn qua Zalo</a></div></div><div class="svc-row" style="--d:220ms"><input class="ui-op" type="checkbox" id="op-item-4"><span class="svc-name">3 cây kiếm legen</span><span class="svc-price">10k / 1 cây</span><label class="btn-order" for="op-item-4" data-cat="ITEM" data-name="3 cây kiếm legen" data-price="10k / 1 cây"><svg viewBox="0 0 24 24"><path d="M4 6h2.6l2.2 9.2h8.6L20 9H7.4"/><circle cx="9.6" cy="18.4" r="1.3"/><circle cx="16.8" cy="18.4" r="1.3"/></svg><span>Đặt</span></label><div class="order-panel"><div class="op-head">📦 <b>ITEM</b> — 3 cây kiếm legen · 💰 <b class="op-price">10k / 1 cây</b></div><input class="op-tk" type="text" placeholder="👤 Tên acc (TK)" autocomplete="off"><input class="op-mk" type="password" placeholder="🔑 Mật khẩu (MK)" autocomplete="off"><p class="op-note">Nhập TK + MK ở trên rồi bấm gửi — admin sẽ xác nhận đơn với bạn qua tin nhắn.</p><a class="btn btn-zalo op-zalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">💬 Gửi đơn qua Zalo</a></div></div><div class="svc-row" style="--d:275ms"><input class="ui-op" type="checkbox" id="op-item-5"><span class="svc-name">CDK</span><span class="svc-price">20k</span><label class="btn-order" for="op-item-5" data-cat="ITEM" data-name="CDK" data-price="20k"><svg viewBox="0 0 24 24"><path d="M4 6h2.6l2.2 9.2h8.6L20 9H7.4"/><circle cx="9.6" cy="18.4" r="1.3"/><circle cx="16.8" cy="18.4" r="1.3"/></svg><span>Đặt</span></label><div class="order-panel"><div class="op-head">📦 <b>ITEM</b> — CDK · 💰 <b class="op-price">20k</b></div><input class="op-tk" type="text" placeholder="👤 Tên acc (TK)" autocomplete="off"><input class="op-mk" type="password" placeholder="🔑 Mật khẩu (MK)" autocomplete="off"><p class="op-note">Nhập TK + MK ở trên rồi bấm gửi — admin sẽ xác nhận đơn với bạn qua tin nhắn.</p><a class="btn btn-zalo op-zalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">💬 Gửi đơn qua Zalo</a></div></div><div class="svc-row" style="--d:330ms"><input class="ui-op" type="checkbox" id="op-item-6"><span class="svc-name">Halloween Scythe</span><span class="svc-price">10k</span><label class="btn-order" for="op-item-6" data-cat="ITEM" data-name="Halloween Scythe" data-price="10k"><svg viewBox="0 0 24 24"><path d="M4 6h2.6l2.2 9.2h8.6L20 9H7.4"/><circle cx="9.6" cy="18.4" r="1.3"/><circle cx="16.8" cy="18.4" r="1.3"/></svg><span>Đặt</span></label><div class="order-panel"><div class="op-head">📦 <b>ITEM</b> — Halloween Scythe · 💰 <b class="op-price">10k</b></div><input class="op-tk" type="text" placeholder="👤 Tên acc (TK)" autocomplete="off"><input class="op-mk" type="password" placeholder="🔑 Mật khẩu (MK)" autocomplete="off"><p class="op-note">Nhập TK + MK ở trên rồi bấm gửi — admin sẽ xác nhận đơn với bạn qua tin nhắn.</p><a class="btn btn-zalo op-zalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">💬 Gửi đơn qua Zalo</a></div></div><div class="svc-row" style="--d:385ms"><input class="ui-op" type="checkbox" id="op-item-7"><span class="svc-name">Rengoku</span><span class="svc-price">10k</span><label class="btn-order" for="op-item-7" data-cat="ITEM" data-name="Rengoku" data-price="10k"><svg viewBox="0 0 24 24"><path d="M4 6h2.6l2.2 9.2h8.6L20 9H7.4"/><circle cx="9.6" cy="18.4" r="1.3"/><circle cx="16.8" cy="18.4" r="1.3"/></svg><span>Đặt</span></label><div class="order-panel"><div class="op-head">📦 <b>ITEM</b> — Rengoku · 💰 <b class="op-price">10k</b></div><input class="op-tk" type="text" placeholder="👤 Tên acc (TK)" autocomplete="off"><input class="op-mk" type="password" placeholder="🔑 Mật khẩu (MK)" autocomplete="off"><p class="op-note">Nhập TK + MK ở trên rồi bấm gửi — admin sẽ xác nhận đơn với bạn qua tin nhắn.</p><a class="btn btn-zalo op-zalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">💬 Gửi đơn qua Zalo</a></div></div><div class="svc-row" style="--d:440ms"><input class="ui-op" type="checkbox" id="op-item-8"><span class="svc-name">Yoru V1–V3</span><span class="svc-price">70k</span><label class="btn-order" for="op-item-8" data-cat="ITEM" data-name="Yoru V1–V3" data-price="70k"><svg viewBox="0 0 24 24"><path d="M4 6h2.6l2.2 9.2h8.6L20 9H7.4"/><circle cx="9.6" cy="18.4" r="1.3"/><circle cx="16.8" cy="18.4" r="1.3"/></svg><span>Đặt</span></label><div class="order-panel"><div class="op-head">📦 <b>ITEM</b> — Yoru V1–V3 · 💰 <b class="op-price">70k</b></div><input class="op-tk" type="text" placeholder="👤 Tên acc (TK)" autocomplete="off"><input class="op-mk" type="password" placeholder="🔑 Mật khẩu (MK)" autocomplete="off"><p class="op-note">Nhập TK + MK ở trên rồi bấm gửi — admin sẽ xác nhận đơn với bạn qua tin nhắn.</p><a class="btn btn-zalo op-zalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">💬 Gửi đơn qua Zalo</a></div></div><div class="svc-row" style="--d:495ms"><input class="ui-op" type="checkbox" id="op-item-9"><span class="svc-name">1 nguyệt thạch bóng tối</span><span class="svc-price">5k</span><label class="btn-order" for="op-item-9" data-cat="ITEM" data-name="1 nguyệt thạch bóng tối" data-price="5k"><svg viewBox="0 0 24 24"><path d="M4 6h2.6l2.2 9.2h8.6L20 9H7.4"/><circle cx="9.6" cy="18.4" r="1.3"/><circle cx="16.8" cy="18.4" r="1.3"/></svg><span>Đặt</span></label><div class="order-panel"><div class="op-head">📦 <b>ITEM</b> — 1 nguyệt thạch bóng tối · 💰 <b class="op-price">5k</b></div><input class="op-tk" type="text" placeholder="👤 Tên acc (TK)" autocomplete="off"><input class="op-mk" type="password" placeholder="🔑 Mật khẩu (MK)" autocomplete="off"><p class="op-note">Nhập TK + MK ở trên rồi bấm gửi — admin sẽ xác nhận đơn với bạn qua tin nhắn.</p><a class="btn btn-zalo op-zalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">💬 Gửi đơn qua Zalo</a></div></div></div></div></div></div>
+<input class="ui-acc" type="checkbox" id="acc-sea">
+<div class="cat-card reveal" id="card-sea" style="--d:270ms"><label class="cc-head" for="acc-sea" role="button" tabindex="0" aria-expanded="false" aria-controls="body-sea"><span class="cc-icon"><svg viewBox="0 0 24 24"><path d="M3 9.5c2.6 0 2.6 2 5.2 2s2.6-2 5.2-2 2.6 2 5.2 2"/><path d="M3 15c2.6 0 2.6 2 5.2 2s2.6-2 5.2-2 2.6 2 5.2 2"/></svg></span><span class="cc-titles"><span class="cc-name">SEA EVENT</span><span class="cc-desc">Event biển, boss cáo</span></span><span class="cc-count">4</span><span class="cc-chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></label><div class="cc-body" id="body-sea"><div class="cc-body-inner"><div class="cc-body-pad"><div class="svc-row" style="--d:0ms"><input class="ui-op" type="checkbox" id="op-sea-0"><span class="svc-name">1 tim Levi</span><span class="svc-price">20k</span><label class="btn-order" for="op-sea-0" data-cat="SEA EVENT" data-name="1 tim Levi" data-price="20k"><svg viewBox="0 0 24 24"><path d="M4 6h2.6l2.2 9.2h8.6L20 9H7.4"/><circle cx="9.6" cy="18.4" r="1.3"/><circle cx="16.8" cy="18.4" r="1.3"/></svg><span>Đặt</span></label><div class="order-panel"><div class="op-head">📦 <b>SEA EVENT</b> — 1 tim Levi · 💰 <b class="op-price">20k</b></div><input class="op-tk" type="text" placeholder="👤 Tên acc (TK)" autocomplete="off"><input class="op-mk" type="password" placeholder="🔑 Mật khẩu (MK)" autocomplete="off"><p class="op-note">Nhập TK + MK ở trên rồi bấm gửi — admin sẽ xác nhận đơn với bạn qua tin nhắn.</p><a class="btn btn-zalo op-zalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">💬 Gửi đơn qua Zalo</a></div></div><div class="svc-row" style="--d:55ms"><input class="ui-op" type="checkbox" id="op-sea-1"><span class="svc-name">Gây cáo</span><span class="svc-price">20k</span><label class="btn-order" for="op-sea-1" data-cat="SEA EVENT" data-name="Gây cáo" data-price="20k"><svg viewBox="0 0 24 24"><path d="M4 6h2.6l2.2 9.2h8.6L20 9H7.4"/><circle cx="9.6" cy="18.4" r="1.3"/><circle cx="16.8" cy="18.4" r="1.3"/></svg><span>Đặt</span></label><div class="order-panel"><div class="op-head">📦 <b>SEA EVENT</b> — Gây cáo · 💰 <b class="op-price">20k</b></div><input class="op-tk" type="text" placeholder="👤 Tên acc (TK)" autocomplete="off"><input class="op-mk" type="password" placeholder="🔑 Mật khẩu (MK)" autocomplete="off"><p class="op-note">Nhập TK + MK ở trên rồi bấm gửi — admin sẽ xác nhận đơn với bạn qua tin nhắn.</p><a class="btn btn-zalo op-zalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">💬 Gửi đơn qua Zalo</a></div></div><div class="svc-row" style="--d:110ms"><input class="ui-op" type="checkbox" id="op-sea-2"><span class="svc-name">Mặt nạ cáo</span><span class="svc-price">10k</span><label class="btn-order" for="op-sea-2" data-cat="SEA EVENT" data-name="Mặt nạ cáo" data-price="10k"><svg viewBox="0 0 24 24"><path d="M4 6h2.6l2.2 9.2h8.6L20 9H7.4"/><circle cx="9.6" cy="18.4" r="1.3"/><circle cx="16.8" cy="18.4" r="1.3"/></svg><span>Đặt</span></label><div class="order-panel"><div class="op-head">📦 <b>SEA EVENT</b> — Mặt nạ cáo · 💰 <b class="op-price">10k</b></div><input class="op-tk" type="text" placeholder="👤 Tên acc (TK)" autocomplete="off"><input class="op-mk" type="password" placeholder="🔑 Mật khẩu (MK)" autocomplete="off"><p class="op-note">Nhập TK + MK ở trên rồi bấm gửi — admin sẽ xác nhận đơn với bạn qua tin nhắn.</p><a class="btn btn-zalo op-zalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">💬 Gửi đơn qua Zalo</a></div></div><div class="svc-row" style="--d:165ms"><input class="ui-op" type="checkbox" id="op-sea-3"><span class="svc-name">Mỏ neo</span><span class="svc-price">15k</span><label class="btn-order" for="op-sea-3" data-cat="SEA EVENT" data-name="Mỏ neo" data-price="15k"><svg viewBox="0 0 24 24"><path d="M4 6h2.6l2.2 9.2h8.6L20 9H7.4"/><circle cx="9.6" cy="18.4" r="1.3"/><circle cx="16.8" cy="18.4" r="1.3"/></svg><span>Đặt</span></label><div class="order-panel"><div class="op-head">📦 <b>SEA EVENT</b> — Mỏ neo · 💰 <b class="op-price">15k</b></div><input class="op-tk" type="text" placeholder="👤 Tên acc (TK)" autocomplete="off"><input class="op-mk" type="password" placeholder="🔑 Mật khẩu (MK)" autocomplete="off"><p class="op-note">Nhập TK + MK ở trên rồi bấm gửi — admin sẽ xác nhận đơn với bạn qua tin nhắn.</p><a class="btn btn-zalo op-zalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">💬 Gửi đơn qua Zalo</a></div></div></div></div></div></div>
+<input class="ui-acc" type="checkbox" id="acc-haki">
+<div class="cat-card reveal" id="card-haki" style="--d:360ms"><label class="cc-head" for="acc-haki" role="button" tabindex="0" aria-expanded="false" aria-controls="body-haki"><span class="cc-icon"><svg viewBox="0 0 24 24"><path d="M12 3c1 3-2.4 5.2-2.4 8.2a4.4 4.4 0 0 0 8.8.6C19.6 15.6 16.6 19 12 19s-7.6-3.4-7.6-7.4C4.4 8.4 6.6 6.6 8.8 5c.6 1.6 1.9 2.7 3.2 2.4.2-1.6-.5-3.1 0-4.4z"/></svg></span><span class="cc-titles"><span class="cc-name">HAKI</span><span class="cc-desc">Haki màu & Haki rồng</span></span><span class="cc-count">2</span><span class="cc-chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></label><div class="cc-body" id="body-haki"><div class="cc-body-inner"><div class="cc-body-pad"><div class="svc-row" style="--d:0ms"><input class="ui-op" type="checkbox" id="op-haki-0"><span class="svc-name">Haki 7 màu</span><span class="svc-price">5k</span><label class="btn-order" for="op-haki-0" data-cat="HAKI" data-name="Haki 7 màu" data-price="5k"><svg viewBox="0 0 24 24"><path d="M4 6h2.6l2.2 9.2h8.6L20 9H7.4"/><circle cx="9.6" cy="18.4" r="1.3"/><circle cx="16.8" cy="18.4" r="1.3"/></svg><span>Đặt</span></label><div class="order-panel"><div class="op-head">📦 <b>HAKI</b> — Haki 7 màu · 💰 <b class="op-price">5k</b></div><input class="op-tk" type="text" placeholder="👤 Tên acc (TK)" autocomplete="off"><input class="op-mk" type="password" placeholder="🔑 Mật khẩu (MK)" autocomplete="off"><p class="op-note">Nhập TK + MK ở trên rồi bấm gửi — admin sẽ xác nhận đơn với bạn qua tin nhắn.</p><a class="btn btn-zalo op-zalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">💬 Gửi đơn qua Zalo</a></div></div><div class="svc-row" style="--d:55ms"><input class="ui-op" type="checkbox" id="op-haki-1"><span class="svc-name">Haki rồng</span><span class="svc-price">10k</span><label class="btn-order" for="op-haki-1" data-cat="HAKI" data-name="Haki rồng" data-price="10k"><svg viewBox="0 0 24 24"><path d="M4 6h2.6l2.2 9.2h8.6L20 9H7.4"/><circle cx="9.6" cy="18.4" r="1.3"/><circle cx="16.8" cy="18.4" r="1.3"/></svg><span>Đặt</span></label><div class="order-panel"><div class="op-head">📦 <b>HAKI</b> — Haki rồng · 💰 <b class="op-price">10k</b></div><input class="op-tk" type="text" placeholder="👤 Tên acc (TK)" autocomplete="off"><input class="op-mk" type="password" placeholder="🔑 Mật khẩu (MK)" autocomplete="off"><p class="op-note">Nhập TK + MK ở trên rồi bấm gửi — admin sẽ xác nhận đơn với bạn qua tin nhắn.</p><a class="btn btn-zalo op-zalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">💬 Gửi đơn qua Zalo</a></div></div></div></div></div></div>
+<input class="ui-acc" type="checkbox" id="acc-v4">
+<div class="cat-card reveal" id="card-v4" style="--d:450ms"><label class="cc-head" for="acc-v4" role="button" tabindex="0" aria-expanded="false" aria-controls="body-v4"><span class="cc-icon"><svg viewBox="0 0 24 24"><path d="M13 2.5 5 13.5h4.8L11 21.5l8-11h-4.8z"/></svg></span><span class="cc-titles"><span class="cc-name">UP V4</span><span class="cc-desc">Gear, mảnh gương, gạt cần</span></span><span class="cc-count">6</span><span class="cc-chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></label><div class="cc-body" id="body-v4"><div class="cc-body-inner"><div class="cc-body-pad"><div class="svc-row" style="--d:0ms"><input class="ui-op" type="checkbox" id="op-v4-0"><span class="svc-name">1 Gear</span><span class="svc-price">5k</span><label class="btn-order" for="op-v4-0" data-cat="UP V4" data-name="1 Gear" data-price="5k"><svg viewBox="0 0 24 24"><path d="M4 6h2.6l2.2 9.2h8.6L20 9H7.4"/><circle cx="9.6" cy="18.4" r="1.3"/><circle cx="16.8" cy="18.4" r="1.3"/></svg><span>Đặt</span></label><div class="order-panel"><div class="op-head">📦 <b>UP V4</b> — 1 Gear · 💰 <b class="op-price">5k</b></div><input class="op-tk" type="text" placeholder="👤 Tên acc (TK)" autocomplete="off"><input class="op-mk" type="password" placeholder="🔑 Mật khẩu (MK)" autocomplete="off"><p class="op-note">Nhập TK + MK ở trên rồi bấm gửi — admin sẽ xác nhận đơn với bạn qua tin nhắn.</p><a class="btn btn-zalo op-zalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">💬 Gửi đơn qua Zalo</a></div></div><div class="svc-row" style="--d:55ms"><input class="ui-op" type="checkbox" id="op-v4-1"><span class="svc-name">Full Gear</span><span class="svc-price">20k</span><label class="btn-order" for="op-v4-1" data-cat="UP V4" data-name="Full Gear" data-price="20k"><svg viewBox="0 0 24 24"><path d="M4 6h2.6l2.2 9.2h8.6L20 9H7.4"/><circle cx="9.6" cy="18.4" r="1.3"/><circle cx="16.8" cy="18.4" r="1.3"/></svg><span>Đặt</span></label><div class="order-panel"><div class="op-head">📦 <b>UP V4</b> — Full Gear · 💰 <b class="op-price">20k</b></div><input class="op-tk" type="text" placeholder="👤 Tên acc (TK)" autocomplete="off"><input class="op-mk" type="password" placeholder="🔑 Mật khẩu (MK)" autocomplete="off"><p class="op-note">Nhập TK + MK ở trên rồi bấm gửi — admin sẽ xác nhận đơn với bạn qua tin nhắn.</p><a class="btn btn-zalo op-zalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">💬 Gửi đơn qua Zalo</a></div></div><div class="svc-row" style="--d:110ms"><input class="ui-op" type="checkbox" id="op-v4-2"><span class="svc-name">Mảnh gương</span><span class="svc-price">10k</span><label class="btn-order" for="op-v4-2" data-cat="UP V4" data-name="Mảnh gương" data-price="10k"><svg viewBox="0 0 24 24"><path d="M4 6h2.6l2.2 9.2h8.6L20 9H7.4"/><circle cx="9.6" cy="18.4" r="1.3"/><circle cx="16.8" cy="18.4" r="1.3"/></svg><span>Đặt</span></label><div class="order-panel"><div class="op-head">📦 <b>UP V4</b> — Mảnh gương · 💰 <b class="op-price">10k</b></div><input class="op-tk" type="text" placeholder="👤 Tên acc (TK)" autocomplete="off"><input class="op-mk" type="password" placeholder="🔑 Mật khẩu (MK)" autocomplete="off"><p class="op-note">Nhập TK + MK ở trên rồi bấm gửi — admin sẽ xác nhận đơn với bạn qua tin nhắn.</p><a class="btn btn-zalo op-zalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">💬 Gửi đơn qua Zalo</a></div></div><div class="svc-row" style="--d:165ms"><input class="ui-op" type="checkbox" id="op-v4-3"><span class="svc-name">Gạt cần</span><span class="svc-price">10k</span><label class="btn-order" for="op-v4-3" data-cat="UP V4" data-name="Gạt cần" data-price="10k"><svg viewBox="0 0 24 24"><path d="M4 6h2.6l2.2 9.2h8.6L20 9H7.4"/><circle cx="9.6" cy="18.4" r="1.3"/><circle cx="16.8" cy="18.4" r="1.3"/></svg><span>Đặt</span></label><div class="order-panel"><div class="op-head">📦 <b>UP V4</b> — Gạt cần · 💰 <b class="op-price">10k</b></div><input class="op-tk" type="text" placeholder="👤 Tên acc (TK)" autocomplete="off"><input class="op-mk" type="password" placeholder="🔑 Mật khẩu (MK)" autocomplete="off"><p class="op-note">Nhập TK + MK ở trên rồi bấm gửi — admin sẽ xác nhận đơn với bạn qua tin nhắn.</p><a class="btn btn-zalo op-zalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">💬 Gửi đơn qua Zalo</a></div></div><div class="svc-row" style="--d:220ms"><input class="ui-op" type="checkbox" id="op-v4-4"><span class="svc-name">Tộc rồng V4</span><span class="svc-price">5k / 1 Gear</span><label class="btn-order" for="op-v4-4" data-cat="UP V4" data-name="Tộc rồng V4" data-price="5k / 1 Gear"><svg viewBox="0 0 24 24"><path d="M4 6h2.6l2.2 9.2h8.6L20 9H7.4"/><circle cx="9.6" cy="18.4" r="1.3"/><circle cx="16.8" cy="18.4" r="1.3"/></svg><span>Đặt</span></label><div class="order-panel"><div class="op-head">📦 <b>UP V4</b> — Tộc rồng V4 · 💰 <b class="op-price">5k / 1 Gear</b></div><input class="op-tk" type="text" placeholder="👤 Tên acc (TK)" autocomplete="off"><input class="op-mk" type="password" placeholder="🔑 Mật khẩu (MK)" autocomplete="off"><p class="op-note">Nhập TK + MK ở trên rồi bấm gửi — admin sẽ xác nhận đơn với bạn qua tin nhắn.</p><a class="btn btn-zalo op-zalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">💬 Gửi đơn qua Zalo</a></div></div><div class="svc-row" style="--d:275ms"><input class="ui-op" type="checkbox" id="op-v4-5"><span class="svc-name">Full Gear</span><span class="svc-price">20k</span><label class="btn-order" for="op-v4-5" data-cat="UP V4" data-name="Full Gear" data-price="20k"><svg viewBox="0 0 24 24"><path d="M4 6h2.6l2.2 9.2h8.6L20 9H7.4"/><circle cx="9.6" cy="18.4" r="1.3"/><circle cx="16.8" cy="18.4" r="1.3"/></svg><span>Đặt</span></label><div class="order-panel"><div class="op-head">📦 <b>UP V4</b> — Full Gear · 💰 <b class="op-price">20k</b></div><input class="op-tk" type="text" placeholder="👤 Tên acc (TK)" autocomplete="off"><input class="op-mk" type="password" placeholder="🔑 Mật khẩu (MK)" autocomplete="off"><p class="op-note">Nhập TK + MK ở trên rồi bấm gửi — admin sẽ xác nhận đơn với bạn qua tin nhắn.</p><a class="btn btn-zalo op-zalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">💬 Gửi đơn qua Zalo</a></div></div></div></div></div></div>
+<input class="ui-acc" type="checkbox" id="acc-melee">
+<div class="cat-card reveal" id="card-melee" style="--d:0ms"><label class="cc-head" for="acc-melee" role="button" tabindex="0" aria-expanded="false" aria-controls="body-melee"><span class="cc-icon"><svg viewBox="0 0 24 24"><path d="M7 11.5V6a2 2 0 0 1 4 0v4.5"/><path d="M11 10V5a2 2 0 0 1 4 0v6"/><path d="M15 11.5V6.6a2 2 0 0 1 4 0V13a7 7 0 0 1-7 7h-.6a6 6 0 0 1-5-3l-2.4-4"/></svg></span><span class="cc-titles"><span class="cc-name">MELEE</span><span class="cc-desc">Võ nghệ chiến đấu</span></span><span class="cc-count">6</span><span class="cc-chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></label><div class="cc-body" id="body-melee"><div class="cc-body-inner"><div class="cc-body-pad"><div class="svc-row" style="--d:0ms"><input class="ui-op" type="checkbox" id="op-melee-0"><span class="svc-name">Electric Claw</span><span class="svc-price">10k</span><label class="btn-order" for="op-melee-0" data-cat="MELEE" data-name="Electric Claw" data-price="10k"><svg viewBox="0 0 24 24"><path d="M4 6h2.6l2.2 9.2h8.6L20 9H7.4"/><circle cx="9.6" cy="18.4" r="1.3"/><circle cx="16.8" cy="18.4" r="1.3"/></svg><span>Đặt</span></label><div class="order-panel"><div class="op-head">📦 <b>MELEE</b> — Electric Claw · 💰 <b class="op-price">10k</b></div><input class="op-tk" type="text" placeholder="👤 Tên acc (TK)" autocomplete="off"><input class="op-mk" type="password" placeholder="🔑 Mật khẩu (MK)" autocomplete="off"><p class="op-note">Nhập TK + MK ở trên rồi bấm gửi — admin sẽ xác nhận đơn với bạn qua tin nhắn.</p><a class="btn btn-zalo op-zalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">💬 Gửi đơn qua Zalo</a></div></div><div class="svc-row" style="--d:55ms"><input class="ui-op" type="checkbox" id="op-melee-1"><span class="svc-name">Godhuman</span><span class="svc-price">20k</span><label class="btn-order" for="op-melee-1" data-cat="MELEE" data-name="Godhuman" data-price="20k"><svg viewBox="0 0 24 24"><path d="M4 6h2.6l2.2 9.2h8.6L20 9H7.4"/><circle cx="9.6" cy="18.4" r="1.3"/><circle cx="16.8" cy="18.4" r="1.3"/></svg><span>Đặt</span></label><div class="order-panel"><div class="op-head">📦 <b>MELEE</b> — Godhuman · 💰 <b class="op-price">20k</b></div><input class="op-tk" type="text" placeholder="👤 Tên acc (TK)" autocomplete="off"><input class="op-mk" type="password" placeholder="🔑 Mật khẩu (MK)" autocomplete="off"><p class="op-note">Nhập TK + MK ở trên rồi bấm gửi — admin sẽ xác nhận đơn với bạn qua tin nhắn.</p><a class="btn btn-zalo op-zalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">💬 Gửi đơn qua Zalo</a></div></div><div class="svc-row" style="--d:110ms"><input class="ui-op" type="checkbox" id="op-melee-2"><span class="svc-name">Death Step</span><span class="svc-price">10k</span><label class="btn-order" for="op-melee-2" data-cat="MELEE" data-name="Death Step" data-price="10k"><svg viewBox="0 0 24 24"><path d="M4 6h2.6l2.2 9.2h8.6L20 9H7.4"/><circle cx="9.6" cy="18.4" r="1.3"/><circle cx="16.8" cy="18.4" r="1.3"/></svg><span>Đặt</span></label><div class="order-panel"><div class="op-head">📦 <b>MELEE</b> — Death Step · 💰 <b class="op-price">10k</b></div><input class="op-tk" type="text" placeholder="👤 Tên acc (TK)" autocomplete="off"><input class="op-mk" type="password" placeholder="🔑 Mật khẩu (MK)" autocomplete="off"><p class="op-note">Nhập TK + MK ở trên rồi bấm gửi — admin sẽ xác nhận đơn với bạn qua tin nhắn.</p><a class="btn btn-zalo op-zalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">💬 Gửi đơn qua Zalo</a></div></div><div class="svc-row" style="--d:165ms"><input class="ui-op" type="checkbox" id="op-melee-3"><span class="svc-name">Fishman Karate</span><span class="svc-price">10k</span><label class="btn-order" for="op-melee-3" data-cat="MELEE" data-name="Fishman Karate" data-price="10k"><svg viewBox="0 0 24 24"><path d="M4 6h2.6l2.2 9.2h8.6L20 9H7.4"/><circle cx="9.6" cy="18.4" r="1.3"/><circle cx="16.8" cy="18.4" r="1.3"/></svg><span>Đặt</span></label><div class="order-panel"><div class="op-head">📦 <b>MELEE</b> — Fishman Karate · 💰 <b class="op-price">10k</b></div><input class="op-tk" type="text" placeholder="👤 Tên acc (TK)" autocomplete="off"><input class="op-mk" type="password" placeholder="🔑 Mật khẩu (MK)" autocomplete="off"><p class="op-note">Nhập TK + MK ở trên rồi bấm gửi — admin sẽ xác nhận đơn với bạn qua tin nhắn.</p><a class="btn btn-zalo op-zalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">💬 Gửi đơn qua Zalo</a></div></div><div class="svc-row" style="--d:220ms"><input class="ui-op" type="checkbox" id="op-melee-4"><span class="svc-name">Dragon Talon</span><span class="svc-price">10k</span><label class="btn-order" for="op-melee-4" data-cat="MELEE" data-name="Dragon Talon" data-price="10k"><svg viewBox="0 0 24 24"><path d="M4 6h2.6l2.2 9.2h8.6L20 9H7.4"/><circle cx="9.6" cy="18.4" r="1.3"/><circle cx="16.8" cy="18.4" r="1.3"/></svg><span>Đặt</span></label><div class="order-panel"><div class="op-head">📦 <b>MELEE</b> — Dragon Talon · 💰 <b class="op-price">10k</b></div><input class="op-tk" type="text" placeholder="👤 Tên acc (TK)" autocomplete="off"><input class="op-mk" type="password" placeholder="🔑 Mật khẩu (MK)" autocomplete="off"><p class="op-note">Nhập TK + MK ở trên rồi bấm gửi — admin sẽ xác nhận đơn với bạn qua tin nhắn.</p><a class="btn btn-zalo op-zalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">💬 Gửi đơn qua Zalo</a></div></div><div class="svc-row" style="--d:275ms"><input class="ui-op" type="checkbox" id="op-melee-5"><span class="svc-name">Huyết quỷ thuật</span><span class="svc-price small">30k (yêu cầu có tim Levi)</span><label class="btn-order" for="op-melee-5" data-cat="MELEE" data-name="Huyết quỷ thuật" data-price="30k (yêu cầu có tim Levi)"><svg viewBox="0 0 24 24"><path d="M4 6h2.6l2.2 9.2h8.6L20 9H7.4"/><circle cx="9.6" cy="18.4" r="1.3"/><circle cx="16.8" cy="18.4" r="1.3"/></svg><span>Đặt</span></label><div class="order-panel"><div class="op-head">📦 <b>MELEE</b> — Huyết quỷ thuật · 💰 <b class="op-price">30k (yêu cầu có tim Levi)</b></div><input class="op-tk" type="text" placeholder="👤 Tên acc (TK)" autocomplete="off"><input class="op-mk" type="password" placeholder="🔑 Mật khẩu (MK)" autocomplete="off"><p class="op-note">Nhập TK + MK ở trên rồi bấm gửi — admin sẽ xác nhận đơn với bạn qua tin nhắn.</p><a class="btn btn-zalo op-zalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">💬 Gửi đơn qua Zalo</a></div></div></div></div></div></div>
+<input class="ui-acc" type="checkbox" id="acc-awaken">
+<div class="cat-card reveal" id="card-awaken" style="--d:90ms"><label class="cc-head" for="acc-awaken" role="button" tabindex="0" aria-expanded="false" aria-controls="body-awaken"><span class="cc-icon"><svg viewBox="0 0 24 24"><path d="M12 12m-6.5 0a6.5 6.5 0 1 1 6.5 6.5 5.4 5.4 0 1 0-5.4-5.4 4.3 4.3 0 1 1 4.3 4.3"/></svg></span><span class="cc-titles"><span class="cc-name">AWAKENING FRUIT</span><span class="cc-desc">Thức tỉnh trái ác quỷ</span><span class="chip-note">Có acc mua chip</span></span><span class="cc-count">2</span><span class="cc-chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></label><div class="cc-body" id="body-awaken"><div class="cc-body-inner"><div class="cc-body-pad"><div class="svc-row" style="--d:0ms"><input class="ui-op" type="checkbox" id="op-awaken-0"><span class="svc-name">1 fruit thường</span><span class="svc-price">10k</span><label class="btn-order" for="op-awaken-0" data-cat="AWAKENING FRUIT" data-name="1 fruit thường" data-price="10k"><svg viewBox="0 0 24 24"><path d="M4 6h2.6l2.2 9.2h8.6L20 9H7.4"/><circle cx="9.6" cy="18.4" r="1.3"/><circle cx="16.8" cy="18.4" r="1.3"/></svg><span>Đặt</span></label><div class="order-panel"><div class="op-head">📦 <b>AWAKENING FRUIT</b> — 1 fruit thường · 💰 <b class="op-price">10k</b></div><input class="op-tk" type="text" placeholder="👤 Tên acc (TK)" autocomplete="off"><input class="op-mk" type="password" placeholder="🔑 Mật khẩu (MK)" autocomplete="off"><p class="op-note">Nhập TK + MK ở trên rồi bấm gửi — admin sẽ xác nhận đơn với bạn qua tin nhắn.</p><a class="btn btn-zalo op-zalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">💬 Gửi đơn qua Zalo</a></div></div><div class="svc-row" style="--d:55ms"><input class="ui-op" type="checkbox" id="op-awaken-1"><span class="svc-name">1 fruit xịn</span><span class="svc-price">20k</span><label class="btn-order" for="op-awaken-1" data-cat="AWAKENING FRUIT" data-name="1 fruit xịn" data-price="20k"><svg viewBox="0 0 24 24"><path d="M4 6h2.6l2.2 9.2h8.6L20 9H7.4"/><circle cx="9.6" cy="18.4" r="1.3"/><circle cx="16.8" cy="18.4" r="1.3"/></svg><span>Đặt</span></label><div class="order-panel"><div class="op-head">📦 <b>AWAKENING FRUIT</b> — 1 fruit xịn · 💰 <b class="op-price">20k</b></div><input class="op-tk" type="text" placeholder="👤 Tên acc (TK)" autocomplete="off"><input class="op-mk" type="password" placeholder="🔑 Mật khẩu (MK)" autocomplete="off"><p class="op-note">Nhập TK + MK ở trên rồi bấm gửi — admin sẽ xác nhận đơn với bạn qua tin nhắn.</p><a class="btn btn-zalo op-zalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">💬 Gửi đơn qua Zalo</a></div></div></div></div></div></div>
+<input class="ui-acc" type="checkbox" id="acc-belli">
+<div class="cat-card reveal" id="card-belli" style="--d:180ms"><label class="cc-head" for="acc-belli" role="button" tabindex="0" aria-expanded="false" aria-controls="body-belli"><span class="cc-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.5v9"/><path d="M9.3 10.6c0-1.6 1.3-2.4 2.7-2.4 1.9 0 2.7 1 2.7 2.1 0 2.6-5.4 1.7-5.4 3.9 0 1.1.8 2.1 2.7 2.1 1.4 0 2.7-.7 2.7-2.3"/></svg></span><span class="cc-titles"><span class="cc-name">BELLI & FRAG</span><span class="cc-desc">Đổi tiền tệ trong game</span><span class="chip-note">Có bonus chút đỉnh</span></span><span class="cc-count">2</span><span class="cc-chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></label><div class="cc-body" id="body-belli"><div class="cc-body-inner"><div class="cc-body-pad"><div class="svc-row" style="--d:0ms"><input class="ui-op" type="checkbox" id="op-belli-0"><span class="svc-name">1M Belli</span><span class="svc-price">1k</span><label class="btn-order" for="op-belli-0" data-cat="BELLI & FRAG" data-name="1M Belli" data-price="1k"><svg viewBox="0 0 24 24"><path d="M4 6h2.6l2.2 9.2h8.6L20 9H7.4"/><circle cx="9.6" cy="18.4" r="1.3"/><circle cx="16.8" cy="18.4" r="1.3"/></svg><span>Đặt</span></label><div class="order-panel"><div class="op-head">📦 <b>BELLI & FRAG</b> — 1M Belli · 💰 <b class="op-price">1k</b></div><input class="op-tk" type="text" placeholder="👤 Tên acc (TK)" autocomplete="off"><input class="op-mk" type="password" placeholder="🔑 Mật khẩu (MK)" autocomplete="off"><p class="op-note">Nhập TK + MK ở trên rồi bấm gửi — admin sẽ xác nhận đơn với bạn qua tin nhắn.</p><a class="btn btn-zalo op-zalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">💬 Gửi đơn qua Zalo</a></div></div><div class="svc-row" style="--d:55ms"><input class="ui-op" type="checkbox" id="op-belli-1"><span class="svc-name">1k F</span><span class="svc-price">1k</span><label class="btn-order" for="op-belli-1" data-cat="BELLI & FRAG" data-name="1k F" data-price="1k"><svg viewBox="0 0 24 24"><path d="M4 6h2.6l2.2 9.2h8.6L20 9H7.4"/><circle cx="9.6" cy="18.4" r="1.3"/><circle cx="16.8" cy="18.4" r="1.3"/></svg><span>Đặt</span></label><div class="order-panel"><div class="op-head">📦 <b>BELLI & FRAG</b> — 1k F · 💰 <b class="op-price">1k</b></div><input class="op-tk" type="text" placeholder="👤 Tên acc (TK)" autocomplete="off"><input class="op-mk" type="password" placeholder="🔑 Mật khẩu (MK)" autocomplete="off"><p class="op-note">Nhập TK + MK ở trên rồi bấm gửi — admin sẽ xác nhận đơn với bạn qua tin nhắn.</p><a class="btn btn-zalo op-zalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">💬 Gửi đơn qua Zalo</a></div></div></div></div></div></div>
+<input class="ui-acc" type="checkbox" id="acc-stars">
+<div class="cat-card reveal" id="card-stars" style="--d:270ms"><label class="cc-head" for="acc-stars" role="button" tabindex="0" aria-expanded="false" aria-controls="body-stars"><span class="cc-icon"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.6 5.8 6.4.7-4.8 4.3 1.3 6.3L12 16.5l-5.5 3.1 1.3-6.3L3 9l6.4-.7z"/></svg></span><span class="cc-titles"><span class="cc-name">UP SAO SWORD</span><span class="cc-desc">Nâng sao kiếm</span></span><span class="cc-count">1</span><span class="cc-chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></label><div class="cc-body" id="body-stars"><div class="cc-body-inner"><div class="cc-body-pad"><div class="svc-row" style="--d:0ms"><input class="ui-op" type="checkbox" id="op-stars-0"><span class="svc-name">1★</span><span class="svc-price">5k</span><label class="btn-order" for="op-stars-0" data-cat="UP SAO SWORD" data-name="1★" data-price="5k"><svg viewBox="0 0 24 24"><path d="M4 6h2.6l2.2 9.2h8.6L20 9H7.4"/><circle cx="9.6" cy="18.4" r="1.3"/><circle cx="16.8" cy="18.4" r="1.3"/></svg><span>Đặt</span></label><div class="order-panel"><div class="op-head">📦 <b>UP SAO SWORD</b> — 1★ · 💰 <b class="op-price">5k</b></div><input class="op-tk" type="text" placeholder="👤 Tên acc (TK)" autocomplete="off"><input class="op-mk" type="password" placeholder="🔑 Mật khẩu (MK)" autocomplete="off"><p class="op-note">Nhập TK + MK ở trên rồi bấm gửi — admin sẽ xác nhận đơn với bạn qua tin nhắn.</p><a class="btn btn-zalo op-zalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">💬 Gửi đơn qua Zalo</a></div></div></div></div></div></div>
+<input class="ui-acc" type="checkbox" id="acc-dragon">
+<div class="cat-card reveal" id="card-dragon" style="--d:360ms"><label class="cc-head" for="acc-dragon" role="button" tabindex="0" aria-expanded="false" aria-controls="body-dragon"><span class="cc-icon"><svg viewBox="0 0 24 24"><path d="M5.5 12.5c-.5-4.5 3.5-7.5 8.5-7.5 3 0 5 1.5 6.3 3.9.6-1.8 2.2-2.7 2.2-2.7s-.8 2.4-.3 3.9c1 1.4 1.5 2.9 1 4.4-.9 2.7-4 4.5-7.2 4.5-3.4 0-6.2-1.4-7.7-3.8-1-1.5-1.4-2.4-2-2.9-.5-.4-.8-.5-.8-.9z"/><circle cx="9.8" cy="12.6" r="1"/></svg></span><span class="cc-titles"><span class="cc-name">TỘC RỒNG</span><span class="cc-desc">Dịch vụ tộc rồng</span></span><span class="cc-count">…</span><span class="cc-chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></label><div class="cc-body" id="body-dragon"><div class="cc-body-inner"><div class="cc-body-pad"><div class="cc-empty"><span style="font-size:26px">🐉</span><span>Bảng giá <b>TỘC RỒNG</b> đang được cập nhật.<br>Nhắn Zalo LEVI để được báo giá ngay nhé!</span><a class="btn btn-zalo" id="btnAskDragon" href="https://zalo.me/0387268598" rel="noopener noreferrer">💬 Liên hệ Zalo báo giá!</a></div></div></div></div></div>
+</div>
+  </section>
+
+  <!-- ============ VIEW: FRUIT ============ -->
+  <section class="view" id="view-fruit">
+    <div class="view-head">
+      <div class="hero-glow"></div>
+      <h1 class="view-title">FRUIT</h1>
+      <p class="view-sub">Kho trái ác quỷ Blox Fruit — danh sách trái và hình ảnh sẽ được cập nhật tại đây.</p>
+      <div class="view-badge">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+        CHƯA CẬP NHẬT
+      </div>
+    </div>
+    <div id="fruitGrid"><div class="fruit-card ghost reveal" style="--d:0ms"><div class="fruit-img"><svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="6.5"/><path d="M12 7c0-2.2 1.6-4 3.4-4.6"/><path d="M12 10.5a3 3 0 0 1 3-3"/></svg></div><div class="fruit-name">Chưa cập nhật</div><div class="fruit-tag">COMING SOON</div></div>
+<div class="fruit-card ghost reveal" style="--d:80ms"><div class="fruit-img"><svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="6.5"/><path d="M12 7c0-2.2 1.6-4 3.4-4.6"/><path d="M12 10.5a3 3 0 0 1 3-3"/></svg></div><div class="fruit-name">Chưa cập nhật</div><div class="fruit-tag">COMING SOON</div></div>
+<div class="fruit-card ghost reveal" style="--d:160ms"><div class="fruit-img"><svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="6.5"/><path d="M12 7c0-2.2 1.6-4 3.4-4.6"/><path d="M12 10.5a3 3 0 0 1 3-3"/></svg></div><div class="fruit-name">Chưa cập nhật</div><div class="fruit-tag">COMING SOON</div></div>
+<div class="fruit-card ghost reveal" style="--d:240ms"><div class="fruit-img"><svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="6.5"/><path d="M12 7c0-2.2 1.6-4 3.4-4.6"/><path d="M12 10.5a3 3 0 0 1 3-3"/></svg></div><div class="fruit-name">Chưa cập nhật</div><div class="fruit-tag">COMING SOON</div></div>
+<div class="fruit-card ghost reveal" style="--d:320ms"><div class="fruit-img"><svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="6.5"/><path d="M12 7c0-2.2 1.6-4 3.4-4.6"/><path d="M12 10.5a3 3 0 0 1 3-3"/></svg></div><div class="fruit-name">Chưa cập nhật</div><div class="fruit-tag">COMING SOON</div></div>
+<div class="fruit-card ghost reveal" style="--d:400ms"><div class="fruit-img"><svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="6.5"/><path d="M12 7c0-2.2 1.6-4 3.4-4.6"/><path d="M12 10.5a3 3 0 0 1 3-3"/></svg></div><div class="fruit-name">Chưa cập nhật</div><div class="fruit-tag">COMING SOON</div></div>
+</div>
+    <p class="fruit-empty-note reveal">🍇 Danh sách <b>FRUIT</b> hiện đang trống — liên hệ <b>Zalo LEVI</b> để nhận thông báo khi mở kho nhé!</p>
+  </section>
+
+  <!-- ============ VIEW: THÔNG TIN ============ -->
+  <section class="view" id="view-info">
+    <div class="view-head">
+      <div class="hero-glow"></div>
+      <h1 class="view-title">THÔNG TIN</h1>
+      <p class="view-sub">Giới thiệu dự án, nhà phát triển và kênh liên hệ hỗ trợ.</p>
+    </div>
+    <div class="info-grid">
+      <div class="info-card reveal">
+        <div class="i-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5"/><ellipse cx="12" cy="12" rx="9.5" ry="3.4" transform="rotate(-18 12 12)"/></svg></div>
+        <h3 class="i-title">GIỚI THIỆU DỰ ÁN</h3>
+        <p class="i-text">
+          <b>LEVI — BLOX FRUIT SERVICES</b> là nền tảng cung cấp dịch vụ <span class="hl">cày thuê Blox Fruit</span>:
+          cày level, mastery, up V4, nhặt item, sea event, awakening… với bảng giá công khai, rõ ràng.
+        </p>
+        <ul class="i-list">
+          <li>Bảng giá niêm yết minh bạch — không phát sinh chi phí ẩn.</li>
+          <li>Đơn hàng được sao chép và gửi trực tiếp qua Zalo hỗ trợ.</li>
+          <li>Luôn cập nhật thêm dịch vụ và kho Fruit mới.</li>
+        </ul>
+      </div>
+      <div class="info-card reveal" style="--d:.1s">
+        <div class="i-ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17.5" cy="9" r="2.4"/><path d="M15.5 13.6c2.5.2 4.4 1.7 5 4.4"/></svg></div>
+        <h3 class="i-title">NHÀ PHÁT TRIỂN &amp; ĐỘI NGŨ</h3>
+        <div class="dev-slot">
+          <div class="dev-avatar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5"/><ellipse cx="12" cy="12" rx="9.5" ry="3.4" transform="rotate(-18 12 12)"/></svg></div>
+          <div><div class="dev-name">Đang cập nhật…</div><div class="dev-role">Nhà phát triển</div></div>
+        </div>
+        <div class="dev-slot">
+          <div class="dev-avatar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5"/><ellipse cx="12" cy="12" rx="9.5" ry="3.4" transform="rotate(-18 12 12)"/></svg></div>
+          <div><div class="dev-name">Đang cập nhật…</div><div class="dev-role">Đội ngũ thực hiện</div></div>
+        </div>
+      </div>
+      <div class="info-card reveal" style="--d:.2s">
+        <div class="i-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+        <h3 class="i-title">LIÊN HỆ HỖ TRỢ</h3>
+        <p class="i-text">
+          Mọi đơn hàng và yêu cầu hỗ trợ được xử lý qua <b>Zalo LEVI</b>.<br>
+          Đặt đơn nhanh: chọn dịch vụ → <span class="hl">Gửi đơn qua Zalo</span> → dán đơn hàng và gửi cho admin.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-zalo" id="btnInfoZalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            Mở Zalo hỗ trợ
+          </a>
+          <button class="btn btn-ghost" id="btnCopyZalo" type="button">
+            <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            Sao chép link Zalo
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= POPUP ĐẶT ĐƠN ================= -->
+<div id="orderModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-back" id="modalBack"></div>
+  <div class="modal-card">
+    <div class="m-head">
+      <span class="m-ico"><svg viewBox="0 0 24 24"><path d="M4 6h2.6l2.2 9.2h8.6L20 9H7.4"/><circle cx="9.6" cy="18.4" r="1.3"/><circle cx="16.8" cy="18.4" r="1.3"/></svg></span>
+      <h3 id="modalTitle">ĐẶT DỊCH VỤ</h3>
+      <button class="m-close" id="modalClose" type="button" aria-label="Đóng">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="m-svc">
+      <span class="m-cat" id="mCat">—</span>
+      <span class="m-name" id="mName">—</span>
+      <span class="m-price" id="mPrice">—</span>
+    </div>
+    <div class="field">
+      <label for="mAcc">👤 TÊN ACC (TK) *</label>
+      <input id="mAcc" type="text" autocomplete="off" placeholder="👤 Tên acc (TK) — ví dụ: Levi_123" maxlength="60">
+    </div>
+    <div class="field">
+      <label for="mPass">🔑 MẬT KHẨU (MK) *</label>
+      <div class="pass-wrap">
+        <input id="mPass" type="password" autocomplete="off" placeholder="🔑 Mật khẩu (MK)" maxlength="80">
+        <button class="pass-toggle" id="passToggle" type="button" aria-label="Hiện / ẩn mật khẩu">
+          <svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="mNote">GHI CHÚ (KHÔNG BẮT BUỘC)</label>
+      <textarea id="mNote" placeholder="Yêu cầu thêm cho đơn hàng…" maxlength="400"></textarea>
+    </div>
+    <div class="m-actions">
+      <button class="btn btn-primary" id="btnCopyOrder" type="button">
+        <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+        📋 Sao chép đơn hàng
+      </button>
+      <a class="btn btn-zalo" id="btnSendZalo" href="https://zalo.me/0387268598" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        💬 Gửi đơn qua Zalo
+      </a>
+    </div>
+    <p class="m-note">Sau khi gửi, admin sẽ liên hệ xác nhận đơn.<br>Vui lòng đọc kỹ <b>⚠️ LƯU Ý</b> phía trên trước khi đặt.</p>
+  </div>
+</div>
+
+
+<div id="toast" role="status"></div>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="foot-in">
+    <span class="foot-brand"><span class="logo-star"></span>LEVI</span>
+    <div class="foot-links">
+      <label class="foot-link" for="r-services">CÀY THUÊ</label>
+      <label class="foot-link" for="r-fruit">FRUIT</label>
+      <label class="foot-link" for="r-info">THÔNG TIN</label>
+    </div>
+    <p class="foot-note">© 2026 LEVI — BLOX FRUIT SERVICES · Trang web do người hâm mộ thực hiện, không liên kết với Roblox Corporation.</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+/*--JS2--*//* ============================================================
+   LEVI — CẤU HÌNH & DỮ LIỆU
+   ============================================================ */
+var CONFIG = {
+  ZALO_LINK: "https://zalo.me/0387268598",
+  BG_VIDEO: "https://files.catbox.moe/n68qh9.mp4",
+  INTRO_MS: 2200
+};
+
+/* BẢNG GIÁ CÀY THUÊ — GIỮ NGUYÊN 100% (không tự ý sửa)
+   ⚠️ Sau khi sửa dữ liệu này, chạy: node gen-static.js && python3 build.py
+   để cập nhật phần hiển thị tĩnh (hoạt động cả khi JS bị chặn). */
+var SERVICES = [
+  { id:"level", icon:"lvl", name:"LEVEL", desc:"Cày level nhanh chóng",
+    items:[["1–2600","30k"],["1–700","10k"],["700–1500","10k"],["1500–2600","10k"]] },
+  { id:"mastery", icon:"mst", name:"MASTERY", desc:"Melee · Sword · Fruit · Gun",
+    groups:[
+      { title:"Melee, Sword", items:[["1–300","10k"],["300–600","15k"],["1–600","30k"]] },
+      { title:"Fruit, Gun", items:[["1–300","10k"],["300–600","20k"],["1–600","30k"]] }
+    ] },
+  { id:"item", icon:"itm", name:"ITEM", desc:"Kiếm, súng, đai, vật phẩm",
+    items:[["Yama, Tushita","5k / 1 cây"],["Full đai","10k"],["Kiếm rồng","10k"],["Súng rồng","20k"],
+           ["3 cây kiếm legen","10k / 1 cây"],["CDK","20k"],["Halloween Scythe","10k"],["Rengoku","10k"],
+           ["Yoru V1–V3","70k"],["1 nguyệt thạch bóng tối","5k"]] },
+  { id:"sea", icon:"sea", name:"SEA EVENT", desc:"Event biển, boss cáo",
+    items:[["1 tim Levi","20k"],["Gây cáo","20k"],["Mặt nạ cáo","10k"],["Mỏ neo","15k"]] },
+  { id:"haki", icon:"hak", name:"HAKI", desc:"Haki màu & Haki rồng",
+    items:[["Haki 7 màu","5k"],["Haki rồng","10k"]] },
+  { id:"v4", icon:"v4g", name:"UP V4", desc:"Gear, mảnh gương, gạt cần",
+    items:[["1 Gear","5k"],["Full Gear","20k"],["Mảnh gương","10k"],["Gạt cần","10k"],
+           ["Tộc rồng V4","5k / 1 Gear"],["Full Gear","20k"]] },
+  { id:"melee", icon:"ml", name:"MELEE", desc:"Võ nghệ chiến đấu",
+    items:[["Electric Claw","10k"],["Godhuman","20k"],["Death Step","10k"],["Fishman Karate","10k"],
+           ["Dragon Talon","10k"],["Huyết quỷ thuật","30k (yêu cầu có tim Levi)"]] },
+  { id:"awaken", icon:"awk", name:"AWAKENING FRUIT", desc:"Thức tỉnh trái ác quỷ", note:"Có acc mua chip",
+    items:[["1 fruit thường","10k"],["1 fruit xịn","20k"]] },
+  { id:"belli", icon:"bel", name:"BELLI & FRAG", desc:"Đổi tiền tệ trong game", note:"Có bonus chút đỉnh",
+    items:[["1M Belli","1k"],["1k F","1k"]] },
+  { id:"stars", icon:"swd", name:"UP SAO SWORD", desc:"Nâng sao kiếm",
+    items:[["1★","5k"]] },
+  { id:"dragon", icon:"drg", name:"TỘC RỒNG", desc:"Dịch vụ tộc rồng", pending:true }
+];
+
+/* KHO FRUIT — thêm trái vào đây khi có dữ liệu:
+   { name:"Tên trái", img:"link ảnh", tag:"Common|Rare|Legendary|Mythical" }
+   rồi chạy: node gen-static.js && python3 build.py */
+var FRUITS = [];
+
+/* Icon mắt — hiện/ẩn mật khẩu */
+var ICONS_EYE = '<svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+var ICONS_EYE_OFF = '<svg viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.7A9.8 9.8 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17.3 17.3 0 0 1-3.3 4M6.6 6.6C3.8 8.4 2.5 12 2.5 12s3.5 6.5 9.5 6.5c1.4 0 2.7-.3 3.8-.8"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+
+/* ============================================================
+   TIỆN ÍCH
+   ============================================================ */
+function $(s, el){ return (el||document).querySelector(s); }
+function $$(s, el){ return Array.prototype.slice.call((el||document).querySelectorAll(s)); }
+var store = {
+  get:function(k){ try{ return sessionStorage.getItem(k); }catch(e){ return null; } },
+  set:function(k,v){ try{ sessionStorage.setItem(k,v); }catch(e){} }
+};
+var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var finePointer = window.matchMedia && window.matchMedia("(pointer: fine)").matches;
+
+var toastTimer = null;
+function showToast(msg){
+  var t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+}
+
+function copyText(text, done){
+  var finish = function(ok){ done && done(ok); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ finish(true); }, function(){ finish(fallbackCopy(text)); });
+  } else { finish(fallbackCopy(text)); }
+}
+function fallbackCopy(text){
+  try{
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly","");
+    ta.style.cssText = "position:fixed;top:0;left:0;width:2em;height:2em;opacity:0;border:0;padding:0";
+    document.body.appendChild(ta);
+    ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try{ ok = document.execCommand("copy"); }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }catch(e){ return false; }
+}
+
+/* ============================================================
+   POPUP ĐẶT ĐƠN
+   ============================================================ */
+var currentOrder = { cat:"", name:"", price:"" };
+
+function openOrder(cat, name, price){
+  currentOrder = { cat:cat, name:name, price:price };
+  $("#mCat").textContent = cat;
+  $("#mName").textContent = name;
+  $("#mPrice").textContent = price;
+  $("#mAcc").value = "";
+  $("#mPass").value = "";
+  $("#mPass").type = "password";
+  var pt = $("#passToggle");
+  if(pt) pt.innerHTML = ICONS_EYE;
+  document.body.classList.add("modal-open");
+  setTimeout(function(){ try{ $("#mAcc").focus({preventScroll:true}); }catch(e){ $("#mAcc").focus(); } }, 380);
+}
+function closeOrder(){
+  document.body.classList.remove("modal-open");
+}
+function orderText(){
+  var acc = $("#mAcc").value.trim() || "Chưa điền";
+  var pass = $("#mPass").value.trim() || "Chưa điền";
+  var note = $("#mNote").value.trim() || "(trống)";
+  return "🛒 ĐƠN HÀNG — LEVI • BLOX FRUIT SERVICES\n" +
+         "━━━━━━━━━━━━━━━━━━━━━━━━\n" +
+         "📦 Danh mục : " + currentOrder.cat + "\n" +
+         "🎯 Dịch vụ : " + currentOrder.name + "\n" +
+         "💰 Giá     : " + currentOrder.price + "\n" +
+         "👤 Tên acc : " + acc + "\n" +
+         "🔑 Mật khẩu : " + pass + "\n" +
+         "📝 Ghi chú : " + note + "\n" +
+         "━━━━━━━━━━━━━━━━━━━━━━━━\n" +
+         "✅ Đã đọc kỹ LƯU Ý trước khi sử dụng dịch vụ.";
+}
+function askPriceText(topic){
+  return "👋 Chào admin LEVI!\n" +
+         "Tôi muốn hỏi giá dịch vụ: " + topic + "\n" +
+         "Mong được tư vấn sớm. Cảm ơn! 🙏";
+}
+function safeCopyForZalo(message){
+  /* Chỉ dùng Clipboard API bất đồng bộ (không gọi ta.focus/execCommand) để KHÔNG làm hủy chuyển hướng Zalo trên Safari iPhone & Android */
+  if(!message) return;
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(message).then(function(){
+        showToast("✅ Đã sao chép đơn hàng — dán gửi cho admin Zalo nhé!");
+      }).catch(function(){});
+    }
+  }catch(e){}
+}
+/*--FX--*//* ============================================================
+   UI LOGIC — MENU / VIEW / ACCORDION / POPUP
+   (toàn bộ tương tác cốt lõi đã có bản thuần HTML dự phòng)
+   ============================================================ */
+function closeDrawer(){
+  var mt = $("#menuToggle");
+  if(mt) mt.checked = false;
+}
+function syncMenuActive(){
+  var checked = $("input[name='view']:checked");
+  var id = checked ? checked.id.replace("r-","") : "services";
+  $$(".menu-item").forEach(function(m){
+    m.classList.toggle("active", m.getAttribute("for") === "r-" + id);
+  });
+}
+
+function setCategoryOpen(cardId, shouldOpen){
+  var cb = document.getElementById("acc-" + cardId);
+  var card = document.getElementById("card-" + cardId);
+  if(!card) return;
+  var head = card.querySelector(".cc-head");
+  if(cb) cb.checked = shouldOpen;
+  card.classList.toggle("is-open", shouldOpen);
+  if(shouldOpen){
+    card.classList.remove("dimmed");
+    card.style.transform = "";
+  }
+  if(head) head.setAttribute("aria-expanded", shouldOpen ? "true" : "false");
+  if(!shouldOpen){
+    $$("input.ui-op:checked", card).forEach(function(o){ o.checked = false; });
+  }
+}
+
+function toggleCategory(cardId){
+  var card = document.getElementById("card-" + cardId);
+  if(!card) return;
+  var willOpen = !card.classList.contains("is-open");
+  $$(".cat-card").forEach(function(c){
+    var id = c.id.replace("card-", "");
+    if(id === cardId){
+      setCategoryOpen(id, willOpen);
+    } else {
+      setCategoryOpen(id, false);
+    }
+    c.classList.toggle("dimmed", willOpen && id !== cardId);
+  });
+}
+
+function bindUI(){
+  var grid = $("#serviceGrid");
+
+  /* Đảm bảo trạng thái đóng/mở đồng bộ ban đầu */
+  $$(".cat-card").forEach(function(c){
+    var id = c.id.replace("card-", "");
+    var cb = document.getElementById("acc-" + id);
+    var isOpen = !!(cb && cb.checked);
+    c.classList.toggle("is-open", isOpen);
+    var head = c.querySelector(".cc-head");
+    if(head) head.setAttribute("aria-expanded", isOpen ? "true" : "false");
+  });
+
+  /* Click/tap trên tiêu đề danh mục: mở ngay lập tức, bấm lần nữa thu gọn lại */
+  grid.addEventListener("click", function(e){
+    var head = e.target.closest(".cc-head");
+    if(head){
+      e.preventDefault();
+      var card = head.closest(".cat-card");
+      if(card) toggleCategory(card.id.replace("card-", ""));
+      return;
+    }
+
+    var ask = e.target.closest("#btnAskDragon");
+    if(ask){
+      safeCopyForZalo(askPriceText("TỘC RỒNG 🐉"));
+      return;
+    }
+
+    var opZalo = e.target.closest(".op-zalo");
+    if(opZalo){
+      var panel = opZalo.closest(".order-panel");
+      var row = opZalo.closest(".svc-row");
+      var orderBtn = row ? row.querySelector(".btn-order") : null;
+      var cat = orderBtn ? orderBtn.getAttribute("data-cat") : "";
+      var name = orderBtn ? orderBtn.getAttribute("data-name") : "";
+      var price = orderBtn ? orderBtn.getAttribute("data-price") : "";
+      var tk = panel && panel.querySelector(".op-tk") ? panel.querySelector(".op-tk").value.trim() : "";
+      var mk = panel && panel.querySelector(".op-mk") ? panel.querySelector(".op-mk").value.trim() : "";
+      var msg = "🛒 ĐƠN HÀNG — LEVI • BLOX FRUIT SERVICES\n" +
+                "━━━━━━━━━━━━━━━━━━━━━━━━\n" +
+                "📦 Danh mục : " + cat + "\n" +
+                "🎯 Dịch vụ : " + name + "\n" +
+                "💰 Giá     : " + price + "\n" +
+                "👤 Tên acc : " + (tk || "Chưa điền") + "\n" +
+                "🔑 Mật khẩu : " + (mk || "Chưa điền") + "\n" +
+                "━━━━━━━━━━━━━━━━━━━━━━━━\n" +
+                "✅ Đã đọc kỹ LƯU Ý trước khi sử dụng dịch vụ.";
+      safeCopyForZalo(msg);
+      return;
+    }
+
+    var ob = e.target.closest(".btn-order");
+    if(ob){
+      e.preventDefault();
+      openOrder(ob.getAttribute("data-cat"), ob.getAttribute("data-name"), ob.getAttribute("data-price"));
+      return;
+    }
+  });
+
+  /* Hỗ trợ bàn phím Enter / Space cho label đóng mở danh mục & nút Zalo */
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape"){
+      closeOrder();
+      closeDrawer();
+      return;
+    }
+    if(e.key === "Enter" || e.key === " "){
+      var el = e.target;
+      if(el && el.matches && el.matches(".cc-head")){
+        e.preventDefault();
+        el.click();
+      }
+    }
+  });
+
+  /* Chuyển trang bằng radio (cũng hoạt động khi JS tắt) */
+  $$("input[name='view']").forEach(function(r){
+    r.addEventListener("change", function(){
+      closeDrawer();
+      try{ window.scrollTo({top:0, left:0, behavior:'instant'}); }catch(err){ window.scrollTo(0,0); }
+      syncMenuActive();
+    });
+  });
+
+  /* Popup đặt đơn */
+  $("#modalClose").addEventListener("click", closeOrder);
+  $("#modalBack").addEventListener("click", closeOrder);
+  $("#passToggle").addEventListener("click", function(){
+    var passInput = $("#mPass");
+    var show = passInput.type === "password";
+    passInput.type = show ? "text" : "password";
+    $("#passToggle").innerHTML = show ? ICONS_EYE_OFF : ICONS_EYE;
+  });
+  $("#btnCopyOrder").addEventListener("click", function(){
+    if(!$("#mAcc").value.trim()){
+      showToast("⚠️ Vui lòng nhập tên acc trước khi sao chép!");
+      $("#mAcc").focus();
+      return;
+    }
+    if(!$("#mPass").value.trim()){
+      showToast("⚠️ Vui lòng nhập mật khẩu acc trước khi sao chép!");
+      $("#mPass").focus();
+      return;
+    }
+    copyText(orderText(), function(ok){
+      showToast(ok ? "✅ Đã sao chép đơn hàng — gửi qua Zalo cho admin nhé!" : "⚠️ Sao chép thất bại — thử lại sau.");
+    });
+  });
+  $("#btnSendZalo").addEventListener("click", function(){
+    var hasAcc = $("#mAcc").value.trim().length > 0;
+    var hasPass = $("#mPass").value.trim().length > 0;
+    if(hasAcc && hasPass){
+      safeCopyForZalo(orderText());
+    } else {
+      showToast("🚀 Đang mở Zalo LEVI…");
+    }
+    /* Đóng modal sau khi trình duyệt đã xử lý điều hướng để không cắt ngang tap trên di động */
+    setTimeout(closeOrder, 420);
+  });
+
+  var drawerZalo = $("#drawerZalo");
+  if(drawerZalo) drawerZalo.addEventListener("click", function(){
+    setTimeout(closeDrawer, 320);
+  });
+
+  /* Cấu hình target tối ưu cho link Zalo:
+     - Trên iPhone/Android (touch): mở cùng tab để kích hoạt Universal Link / App Link mở thẳng ứng dụng Zalo (không bị chặn popup).
+     - Nếu máy chưa cài Zalo, trình duyệt tự chuyển sang Zalo Web.
+     - Trên máy tính (chuột): mở tab mới để khách vẫn giữ bảng giá. */
+  var isTouchMobile = (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || "");
+  $$("a[href*='zalo.me']").forEach(function(a){
+    a.setAttribute("href", CONFIG.ZALO_LINK);
+    a.setAttribute("rel", "noopener noreferrer");
+    if(isTouchMobile){
+      a.removeAttribute("target");
+    } else {
+      a.setAttribute("target", "_blank");
+    }
+  });
+
+  var btnCopyZalo = $("#btnCopyZalo");
+  if(btnCopyZalo){
+    btnCopyZalo.addEventListener("click", function(){
+      copyText(CONFIG.ZALO_LINK, function(ok){
+        showToast(ok ? "✅ Đã sao chép link Zalo LEVI!" : "⚠️ Không sao chép được — thử lại sau.");
+      });
+    });
+  }
+
+  syncMenuActive();
+}
+
+/* ============================================================
+   TILT 3D — DESKTOP (touch dùng feedback thay thế)
+   ============================================================ */
+function bindTilt(){
+  if(!finePointer || reducedMotion) return;
+  $$(".cat-card, .fruit-card").forEach(function(card){
+    var raf = null;
+    card.addEventListener("pointermove", function(e){
+      if(card.classList.contains("is-open")) return;
+      if(raf) return;
+      var r = card.getBoundingClientRect();
+      var dx = (e.clientX - r.left) / r.width - 0.5;
+      var dy = (e.clientY - r.top) / r.height - 0.5;
+      raf = requestAnimationFrame(function(){
+        raf = null;
+        card.style.transform = "perspective(900px) rotateY(" + (dx*6).toFixed(2) + "deg) rotateX(" + (-dy*6).toFixed(2) + "deg) translateY(-3px)";
+      });
+    });
+    card.addEventListener("pointerleave", function(){ card.style.transform = ""; });
+  });
+}
+
+/* ============================================================
+   RIPPLE — PHẢN HỒI KHI NHẤN
+   ============================================================ */
+function bindRipple(){
+  document.addEventListener("pointerdown", function(e){
+    var b = e.target.closest(".btn,.btn-order,.icon-btn,.menu-item,.foot-link,.logo-pill,.m-close");
+    if(!b || b.matches(".btn-zalo,.foot-zalo,.op-zalo") || b.tagName === "A") return;
+    var r = b.getBoundingClientRect();
+    var d = Math.max(r.width, r.height);
+    var s = document.createElement("span");
+    s.className = "ripple";
+    s.style.width = s.style.height = d + "px";
+    s.style.left = (e.clientX - r.left - d/2) + "px";
+    s.style.top = (e.clientY - r.top - d/2) + "px";
+    b.appendChild(s);
+    setTimeout(function(){ if(s.parentNode) s.parentNode.removeChild(s); }, 700);
+  });
+}
+
+/* ============================================================
+   SCROLL — TOPBAR
+   ============================================================ */
+function onScroll(){
+  var sy = window.scrollY || 0;
+  var tb = $("#topbar");
+  if(tb) tb.classList.toggle("scrolled", sy > 14);
+}
+window.addEventListener("scroll", onScroll, {passive:true});
+
+/* ============================================================
+   REVEAL KHI CUỘN
+   ============================================================ */
+function initIO(){
+  var els = $$(".reveal");
+  if(!("IntersectionObserver" in window)){
+    els.forEach(function(el){ el.classList.add("in"); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+    });
+  }, {threshold:0.01, rootMargin:"0px 0px 80px 0px"});
+  els.forEach(function(el){ io.observe(el); });
+  /* Đảm bảo không có thẻ danh mục nào bị kẹt ẩn trên màn hình nhỏ / iPhone */
+  setTimeout(function(){
+    els.forEach(function(el){
+      if(!el.classList.contains("in")) el.classList.add("in");
+    });
+  }, 1500);
+}
+
+
+/* ============================================================
+   VIDEO NỀN — TỰ PHÁT, LẶP LẠI, TẮT ÂM THANH (IPHONE & ANDROID)
+   ============================================================ */
+function initBgVideo(){
+  var video = $("#bgVideo");
+  if(!video) return;
+  if(reducedMotion){
+    try{ video.pause(); }catch(e){}
+    return;
+  }
+
+  video.muted = true;
+  video.defaultMuted = true;
+  video.playsInline = true;
+  video.loop = true;
+  video.autoplay = true;
+  video.setAttribute("muted", "");
+  video.setAttribute("playsinline", "");
+  video.setAttribute("webkit-playsinline", "");
+
+  var tryPlay = function(){
+    if(document.hidden) return;
+    try{
+      var p = video.play();
+      if(p && typeof p.then === "function"){
+        p.catch(function(){});
+      }
+    }catch(e){}
+  };
+
+  video.addEventListener("canplay", function(){ if(video.paused) tryPlay(); });
+  video.addEventListener("loadedmetadata", function(){ if(video.paused) tryPlay(); });
+
+  /* Thử phát lại sau lần chạm đầu tiên nếu trình duyệt di động tạm chặn autoplay (ví dụ tiết kiệm pin) */
+  var onFirstGesture = function(){
+    tryPlay();
+    window.removeEventListener("touchstart", onFirstGesture);
+    window.removeEventListener("pointerdown", onFirstGesture);
+    window.removeEventListener("click", onFirstGesture);
+  };
+  window.addEventListener("touchstart", onFirstGesture, {passive:true});
+  window.addEventListener("pointerdown", onFirstGesture, {passive:true});
+  window.addEventListener("click", onFirstGesture, {passive:true});
+
+  /* Tạm dừng khi ẩn tab / khóa màn hình để tiết kiệm pin & dữ liệu */
+  document.addEventListener("visibilitychange", function(){
+    if(document.hidden){
+      try{ video.pause(); }catch(e){}
+    } else {
+      tryPlay();
+    }
+  });
+
+  tryPlay();
+}
+
+/* ============================================================
+   BOOT — INTRO CINEMATIC
+   ============================================================ */
+function boot(){
+  var intro = $("#intro");
+  var seen = store.get("levi_seen");
+  var finish = function(){
+    document.body.classList.add("booted");
+    store.set("levi_seen","1");
+    if(intro && intro.parentNode){
+      intro.classList.add("done");
+      setTimeout(function(){ if(intro.parentNode) intro.parentNode.removeChild(intro); }, 760);
+    }
+  };
+  if(reducedMotion || seen){
+    document.body.classList.add("booted","quick");
+    if(intro && intro.parentNode) intro.parentNode.removeChild(intro);
+    return;
+  }
+  var h = $("#introLogo");
+  if(h){
+    "LEVI".split("").forEach(function(L, i){
+      var s = document.createElement("span");
+      s.textContent = L;
+      s.style.animationDelay = (0.8 + i*0.15) + "s";
+      h.appendChild(s);
+    });
+  }
+  var t = setTimeout(finish, CONFIG.INTRO_MS);
+  var safety = setTimeout(function(){ if(!document.body.classList.contains("booted")) finish(); }, CONFIG.INTRO_MS + 2000);
+  $("#introSkip").addEventListener("click", function(){ clearTimeout(t); clearTimeout(safety); finish(); }, {once:true});
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+function init(){
+  /* Mỗi bước cách ly lỗi — nếu một phần lỗi, phần còn lại vẫn chạy */
+  try{ bindUI(); }catch(e){}
+  try{ bindTilt(); }catch(e){}
+  try{ bindRipple(); }catch(e){}
+  try{ initIO(); }catch(e){}
+  try{ initBgVideo(); }catch(e){}
+  try{ boot(); }catch(e){
+    document.body.classList.add("booted","quick");
+    var it = $("#intro"); if(it && it.parentNode) it.parentNode.removeChild(it);
+  }
+  onScroll();
+}
+if(document.readyState === "loading"){
+  document.addEventListener("DOMContentLoaded", init);
+} else {
+  init();
+}
+</script>
+</body>
+</html>
